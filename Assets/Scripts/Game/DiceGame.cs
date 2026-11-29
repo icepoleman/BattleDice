@@ -282,6 +282,7 @@ public class DiceGame : MonoBehaviour
     /// </summary>
     async Task HandleEnemyTurn()
     {
+        if (gameOver) return;
         SupBtnCtr(false); // 禁用支援者按鈕
         turnAnim.Play("enemyTurn");
         await Task.Delay(1000);
@@ -371,6 +372,7 @@ public class DiceGame : MonoBehaviour
     async Task HandleGameOver()
     {
         gameOver = true;
+        manaRoller.BtnMode(manaRollerMode.Off);
         SupBtnCtr(false); // 禁用支援者按鈕
         playerData.RemoveAllBuff();
         await Task.Delay(500);
