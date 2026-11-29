@@ -63,7 +63,9 @@ public class AffinityPanel : MonoBehaviour, IPointerMoveHandler, IPointerExitHan
             }
             else
             {
-                EventCenter.Dispatch(StateEvent.EVENT_SHOW_HINT_BUBBLE, LanguageManager.GetText("T_SpEvent_ReedALL"));
+                //照順序看完後隨機抽eventDataList
+                ShowSpAffinityEvent(eventDataList.allSpEventNames[Random.Range(0, eventDataList.allSpEventNames.Length)]);
+                //EventCenter.Dispatch(StateEvent.EVENT_SHOW_HINT_BUBBLE, LanguageManager.GetText("T_SpEvent_ReedALL"));
             }
         }
         else

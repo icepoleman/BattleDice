@@ -13,23 +13,23 @@ public static class AffinityEventConfig
     {
         ["JailerGirl"] = new RoleEventData
         {
-            allSpEventNames = new[] { "Affinity_JailerGirl_11" },
-            allNormalEventNames = new[] { "Affinity_JailerGirl_1", "Affinity_JailerGirl_2" }
+            allSpEventNames = new[] { "Affinity_JailerGirl_11", "Affinity_JailerGirl_12", "Affinity_JailerGirl_13", "Affinity_JailerGirl_14", "Affinity_JailerGirl_15", "Affinity_JailerGirl_16" },
+            allNormalEventNames = new[] { "Affinity_JailerGirl_1", "Affinity_JailerGirl_2", "Affinity_JailerGirl_3" }
         },
         ["Witch"] = new RoleEventData
         {
-            allSpEventNames = new[] { "Affinity_Witch_11" },
+            allSpEventNames = new[] { "Affinity_Witch_11", "Affinity_Witch_12", "Affinity_Witch_13", "Affinity_Witch_14", "Affinity_Witch_15", "Affinity_Witch_16" },
             allNormalEventNames = new[] { "Affinity_Witch_1", "Affinity_Witch_2" }
         },
         ["WolfGirl"] = new RoleEventData
         {
-            allSpEventNames = new[] { "Affinity_JailerGirl_11" },
-            allNormalEventNames = new[] { "Affinity_WolfGirl_1", "Affinity_WolfGirl_2" }
+            allSpEventNames = new[] { "Affinity_JailerGirl_11", "Affinity_JailerGirl_12", "Affinity_JailerGirl_13", "Affinity_JailerGirl_14" },
+            allNormalEventNames = new[] { "Affinity_WolfGirl_1" }
         },
         ["Idol"] = new RoleEventData
         {
-            allSpEventNames = new[] { "Affinity_JailerGirl_11" },
-            allNormalEventNames = new[] { "Affinity_Idol_1", "Affinity_Idol_2" }
+            allSpEventNames = new[] { "Affinity_JailerGirl_11", "Affinity_JailerGirl_12", "Affinity_JailerGirl_13", "Affinity_JailerGirl_14" },
+            allNormalEventNames = null
         },
     };
 

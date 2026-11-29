@@ -246,12 +246,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e616edb9215e6b48ac3a75c3d1f57ac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BaseMouseEffect
-  hoverScaleMultiplier: 1.03
-  pressedScaleMultiplier: 0.92
+  hoverScaleMultiplier: 1.01
+  pressedScaleMultiplier: 0.98
   lerpSpeed: 14
   effectEnabled: 1
-  bounceDuration: 0.14
-  bounceOvershoot: 0.06
+  bounceDuration: 0.06
+  bounceOvershoot: 0
   floatingEnabled: 0
   floatingAmplitude: 8
   floatingSpeed: 1

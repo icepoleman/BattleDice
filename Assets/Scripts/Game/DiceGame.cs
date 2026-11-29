@@ -440,19 +440,29 @@ public class DiceGame : MonoBehaviour
 
     void OnDestroyEnemyDice(object[] args)
     {
-        Debug.Log("Destroy Enemy Dice Event Triggered");
         //依照breakNum刪除隨機骰子數量
         int breakNum = (int)args[0];
         List<int> diceToRemove = new List<int>();
-        for (int i = 0; i < breakNum; i++)
+        List<int> availableIndices = new List<int>();
+        for (int i = 0; i < enemyData.rollDiceResult.Count; i++)
         {
-            if (enemyData.rollDiceResult.Count > 0)
-            {
-                int randomIndex = UnityEngine.Random.Range(0, enemyData.rollDiceResult.Count);
-                diceToRemove.Add(randomIndex);
-            }
+            availableIndices.Add(i);
         }
+
+        int removeCount = Mathf.Clamp(breakNum, 0, availableIndices.Count);
+        for (int i = 0; i < removeCount; i++)
+        {
+            int randomIndex = UnityEngine.Random.Range(0, availableIndices.Count);
+            diceToRemove.Add(availableIndices[randomIndex]);
+            availableIndices.RemoveAt(randomIndex);
+        }
+
         enemyData.DistroyTargetDice(diceToRemove);
+        gameUiView.ClearEnemyDiceBox();
+        foreach (int diceResult in enemyData.rollDiceResult)
+        {
+            gameUiView.BurnDice(diceResult, false);
+        }
         gameUiView.UpdateEnemySkillCards(enemyData.GetUsableSkills(enemyData.rollDiceResult).ConvertAll(skillInfo => skillInfo.skill));
     }
     void OnGenerateManaDice(object[] args)
@@ -661,8 +671,8 @@ public class DiceGame : MonoBehaviour
             switch (skillOrder.skillType)
             {
                 case SkillType.SpSkill://之後補sp演出
+                    break;
                 case SkillType.Attack:
-                    if (skillOrder.values[0] <= 0) return;
                     gameUiView.PlayFightAnim(skillOrder.isPlayerUse);
                     //先做攻擊buff計算 實際用OnAttackCharacter給予傷害
                     attacker.Attack(skillOrder.values[0]);
@@ -697,6 +707,7 @@ public class DiceGame : MonoBehaviour
         switch (_skillOrder.skillID)
         {
             case 30: // 刺槍術：隨機給予敵方一個 Buff
+                gameUiView.PlayFightAnim(_skillOrder.isPlayerUse);
                 int[] enemyBuffPool = { 1, 2, 4, 5, 6, 7, 8, 10, 14, 15, 16 };
                 int randomBuffID = enemyBuffPool[UnityEngine.Random.Range(0, enemyBuffPool.Length)];
                 BaseBuff randomEnemyBuff = new BaseBuff(randomBuffID, 0, UnityEngine.Random.Range(1, 4)); // 隨機持續回合數 1~3
@@ -705,6 +716,7 @@ public class DiceGame : MonoBehaviour
                 Debug.Log($"{(_skillOrder.isPlayerUse ? "Player" : "Enemy")} 使用 刺槍術，隨機給予 {(_skillOrder.isPlayerUse ? "敵方" : "玩家")} {randomEnemyBuff.buffName} Buff");
                 break;
             case 31: // 毒爆術 消耗敵方中毒狀態增加傷害
+                gameUiView.PlayFightAnim(_skillOrder.isPlayerUse);
                 // 中毒狀態的 buff ID 為 1，允許多層中毒同時存在，
                 // 需要把所有同類中毒堆疊的剩餘回合數加總後一起爆發。
                 List<IBuffData> poisonBuffs = defender.buffData.Where(buff => buff.buffID == 1).ToList();
@@ -721,6 +733,7 @@ public class DiceGame : MonoBehaviour
                 }
                 break;
             case 25: // 弱點破壞 敵方撕裂時傷害加倍
+                gameUiView.PlayFightAnim(_skillOrder.isPlayerUse);
                 var tearBuffs = defender.buffData.Where(buff => buff.buffID == 3).ToList();
                 if (tearBuffs.Count > 0)
                 {
@@ -729,6 +742,7 @@ public class DiceGame : MonoBehaviour
                 }
                 break;
             case 34: // 吞噬
+                gameUiView.PlayFightAnim(_skillOrder.isPlayerUse);
                 enemyEatBuff = true;//標記敵人正在吞噬，結束回合時會有額外等待
                 break;
 
@@ -762,15 +776,18 @@ public class DiceGame : MonoBehaviour
     {
         float damage = (float)args[0];
         bool isPlayer = (bool)args[1];//攻擊對象
-        if (damage <= 0) return;
         if (isPlayer)
         {
             playerData.TakeDamage(damage);
+            if (playerData.HasShieldBuff())
+                damage = 0;
             gameUiView.CreateFlyBloodText((int)damage, true, true);
         }
         else
         {
             enemyData.TakeDamage(damage);
+            if (enemyData.HasShieldBuff())
+                damage = 0;
             gameUiView.CreateFlyBloodText((int)damage, false, true);
         }
         await Task.Yield(); // 確保傷害計算先執行

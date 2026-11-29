@@ -129,6 +129,10 @@ public abstract class BaseCharacterData : ICharacterData
         }
         EventCenter.Dispatch(GameEvent.EVENT_ATTACK_CHARACTER, finalDamage, !isPlayer);
     }
+    public bool HasShieldBuff()
+    {
+        return buffData != null && buffData.Any(b => b != null && b.buffEffectType == BuffEffectType.Shield);
+    }
     public virtual async void TakeDamage(float damage)
     {
         // 受到傷害時解除睡眠狀態
@@ -190,7 +194,11 @@ public abstract class BaseCharacterData : ICharacterData
     {
         IBuffData existingBuff = buffData.FirstOrDefault(existing =>
             existing.buffID == buff.buffID && !existing.canRemove && existing.CanUseBuff());
-        buff.CheckBuffTrigger(BuffTrigger.OnApply, this);
+
+        if (existingBuff == null)
+        {
+            buff.CheckBuffTrigger(BuffTrigger.OnApply, this);
+        }
 
         if (existingBuff != null)
         {

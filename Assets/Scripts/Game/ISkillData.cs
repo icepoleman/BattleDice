@@ -36,7 +36,7 @@ public struct SkillConfigData
     // SpecificDicesWithRepeat: 允許骰子, 最後一個=需要數量
     // ConsecutiveDices: [0]=需要連續數量
     public int needDiceNum;          // 需要的骰子數量 (方便判斷)
-    public int breakDiceCount;       // 玩家破壞骰子數量/怪物是否Combo
+    public int breakDiceCount;       // 破壞骰子數量
     public int[] generateDicesData;  // 生成骰子資料 允許骰子, 最後一個=需要數量
     public string tag;               // 標記技能出處
     // 技能需求配置

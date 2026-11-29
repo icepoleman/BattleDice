@@ -34,6 +34,8 @@ public class SexEventItem : MonoBehaviour
         {
             return;
         }
+        btn_event.interactable = false;
+        mouseEffect.enabled = false;
         EventCenter.Dispatch(StateEvent.EVENT_ENTER_AVG, avgID);
     }
 }

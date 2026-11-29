@@ -58,7 +58,7 @@ public class TestManager : MonoBehaviour
     {
         if (tog_testMode.isOn)
         {
-            int wantSkillCount = 10; // 共有 34 個技能
+            int wantSkillCount = 20; // 共有 34 個技能
             for (int i = 1; i <= wantSkillCount; i++)
             {
                 GameDataManager.HasSkillIDs.Add(i);
