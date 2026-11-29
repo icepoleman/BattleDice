@@ -10,7 +10,6 @@ using DG.Tweening;
 public class PreparationRoomManager : MonoBehaviour
 {
     [SerializeField] Button btn_powerUp;
-    [SerializeField] GameObject powerUpPanelPrefab;
     [SerializeField] Button btn_shop;
     [SerializeField] Button btn_changeSkill;
     [SerializeField] Button btn_edit;
@@ -61,9 +60,9 @@ public class PreparationRoomManager : MonoBehaviour
         PreLoadAssets();
         SetUpDoorSwitchEventTrigger();
         ChangeDoorState(DoorState.Closed);
-        btn_powerUp.onClick.AddListener(() =>
+        btn_powerUp.onClick.AddListener(async () =>
         {
-            Instantiate(powerUpPanelPrefab, transform);
+            await UIManager.ShowCommonPanel("PowerUpPanel");
         });
         btn_shop.onClick.AddListener(async () =>
         {
@@ -165,6 +164,7 @@ public class PreparationRoomManager : MonoBehaviour
         AddressableManager.PreloadAssetAsync<GameObject>(ABconfig.GAME_PREFABS + "ShopPanel" + ".prefab");
         AddressableManager.PreloadAssetAsync<GameObject>(ABconfig.GAME_PREFABS + "ChangeSkillPanel" + ".prefab");
         AddressableManager.PreloadAssetAsync<GameObject>(ABconfig.COMMON_PREFABS + "AffinityPanel" + ".prefab");
+        AddressableManager.PreloadAssetAsync<GameObject>(ABconfig.COMMON_PREFABS + "PowerUpPanel" + ".prefab");
     }
     void OpenLevel(int level)
     {
