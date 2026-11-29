@@ -36,6 +36,7 @@ public class DialogueManager : MonoBehaviour
     private bool isSkipPanelOpen = false;
 
     private int pageIndex = 0;
+    private int dialogueRequestVersion = 0;
     [SerializeField] private ChatWindow chatWindow;
     [SerializeField] private ChatWindow chatWindow_H;
     private ChatWindow CurrentChatWindow => dialogueState == DialogueState.SpineShow ? chatWindow_H : chatWindow;
@@ -298,11 +299,21 @@ public class DialogueManager : MonoBehaviour
     HashSet<string> enemyNames = new HashSet<string>() { "duck1", "cookduck" };
     private async void CheckDialogueCmd(int _page)
     {
+        int requestVersion = ++dialogueRequestVersion;
+        if (_page != pageIndex)
+        {
+            return;
+        }
+
         if (dialogueDatas[_page].Chapter != "")
         {
             nowChapter = dialogueDatas[_page].Chapter;
             Debug.Log("切換章節:" + nowChapter);
         }
+        if (dialogueDatas[_page].Flag == "nameOff")
+            commonNames[dialogueDatas[_page].Character] = LanguageManager.GetText("T_" + dialogueDatas[_page].Character + "_title");
+        if (dialogueDatas[_page].Flag == "nameOn")
+            commonNames[dialogueDatas[_page].Character] = LanguageManager.GetText("T_" + dialogueDatas[_page].Character);
         //更換背景
         if (dialogueDatas[_page].Background != "")
         {
@@ -382,22 +393,22 @@ public class DialogueManager : MonoBehaviour
             }
             Debug.Log("播放音效:" + dialogueDatas[_page].Sound);
         }
-        //顯示對話
-        if (dialogueDatas[pageIndex].Dialogue != "")
+        if (_page != pageIndex || requestVersion != dialogueRequestVersion)
         {
-            if (dialogueDatas[pageIndex].Flag == "nameOff")
-                commonNames[dialogueDatas[pageIndex].Character] = LanguageManager.GetText("T_" + dialogueDatas[pageIndex].Character + "_title");
-            if (dialogueDatas[pageIndex].Flag == "nameOn")
-                commonNames[dialogueDatas[pageIndex].Character] = LanguageManager.GetText("T_" + dialogueDatas[pageIndex].Character);
+            return;
+        }
+        //顯示對話
+        if (dialogueDatas[_page].Dialogue != "")
+        {
             // 替換文本中的玩家名字
-            string processedDialogue = ReplaceDialoguePlayerName(dialogueDatas[pageIndex].Dialogue);
-            string characterName = dialogueDatas[pageIndex].Character;
+            string processedDialogue = ReplaceDialoguePlayerName(dialogueDatas[_page].Dialogue);
+            string characterName = dialogueDatas[_page].Character;
             if (commonNames.ContainsKey(characterName))
             {
                 characterName = commonNames[characterName];
             }
-            else if (dialogueDatas[pageIndex].Character != "Choose" && dialogueDatas[pageIndex].Character != "")
-                characterName = LanguageManager.GetText("T_" + dialogueDatas[pageIndex].Character);
+            else if (dialogueDatas[_page].Character != "Choose" && dialogueDatas[_page].Character != "")
+                characterName = LanguageManager.GetText("T_" + dialogueDatas[_page].Character);
             else
                 characterName = "";
             CurrentChatWindow.ShowDialogue(characterName, processedDialogue);

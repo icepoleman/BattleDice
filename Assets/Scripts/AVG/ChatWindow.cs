@@ -171,16 +171,10 @@ public class ChatWindow : MonoBehaviour
     {
         // 記錄已顯示的對話（用於日誌）
         showedDialogues.Add(new ChatLog { name = speaker, dialogue = text });
+        StopAllCoroutines();
         nameText.text = speaker;
         str_dialogue = text;
-        if (isTyping)
-        {
-            CompleteDialogue();
-        }
-        else
-        {
-            StartCoroutine(TypeLine());
-        }
+        StartCoroutine(TypeLine());
     }
     bool isWindowVisible = false;
     public void ShowWindow()

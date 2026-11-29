@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.PlayerLoop;
 using UnityEngine.SceneManagement;
@@ -40,10 +41,14 @@ public class StageNode : MonoBehaviour
     [SerializeField] private GameObject linePrefab; // 連線的Prefab
     [Header("走過的路徑顯示")]
     [SerializeField] private GameObject obj_completedIcon; // 用於顯示已完成路徑的物件
+    [SerializeField] private GameObject obj_mapHeadIcon; // 用於顯示地圖頭的物件
+    private float mapHeadMoveDuration = 1f;
     Image stageImage;
     Button nodeButton;
     public StageState currentState;
     [SerializeField] List<StageNode> nextStageNodes = new List<StageNode>();
+    private static StageNode currentMapHeadNode;
+    private static bool isMapHeadMoving;
     //[Header("滑鼠效果")]
     private BaseMouseEffect mouseEffect; // 用於滑鼠效果的組件
     private OnMouseOutline mouseOutline; // 用於點擊效果的組件
@@ -164,7 +169,6 @@ public class StageNode : MonoBehaviour
         if (targetStage == gameObject.name)
         {
             GoNextStage();
-           // await Task.Delay(500);
             SetState(StageState.Completed);
         }
     }
@@ -191,6 +195,14 @@ public class StageNode : MonoBehaviour
                 SaveManager.AutoSave();
                 stageImage.color = Color.gray;
                 EventCenter.Dispatch(MapEvent.EVENT_UPDATE_MAP_BADGE_POSITION, transform.position);
+                if (currentMapHeadNode != null && currentMapHeadNode != this &&
+                    currentMapHeadNode.obj_mapHeadIcon != null)
+                {
+                    currentMapHeadNode.obj_mapHeadIcon.SetActive(false);
+                }
+                currentMapHeadNode = this;
+                if (obj_mapHeadIcon != null)
+                    obj_mapHeadIcon.SetActive(true);
                 break;
         }
         bool isOpen = currentState == StageState.Unlocked;
@@ -203,6 +215,39 @@ public class StageNode : MonoBehaviour
     {
         if (currentState != StageState.Locked || GameDataManager.TestMode)
         {
+            if (isMapHeadMoving)
+                return;
+
+            if (currentMapHeadNode != null && currentMapHeadNode != this &&
+                currentMapHeadNode.obj_mapHeadIcon != null && obj_mapHeadIcon != null &&
+                currentMapHeadNode.obj_mapHeadIcon != obj_mapHeadIcon)
+            {
+                isMapHeadMoving = true;
+                GameObject previousIcon = currentMapHeadNode.obj_mapHeadIcon;
+                GameObject movingIcon = obj_mapHeadIcon;
+                Vector3 targetPosition = movingIcon.transform.position;
+                movingIcon.transform.position = previousIcon.transform.position;
+                movingIcon.SetActive(true);
+                previousIcon.SetActive(false);
+                movingIcon.transform.DOMove(targetPosition, mapHeadMoveDuration)
+                    .SetEase(Ease.InOutSine)
+                    .SetLink(movingIcon)
+                    .OnComplete(() =>
+                    {
+                        currentMapHeadNode = this;
+                        isMapHeadMoving = false;
+                        OnNodeClick();
+                    })
+                    .OnKill(() => isMapHeadMoving = false);
+                return;
+            }
+
+            if (obj_mapHeadIcon != null)
+            {
+                obj_mapHeadIcon.SetActive(true);
+                currentMapHeadNode = this;
+            }
+
             GameDataManager.TmpCompletedStory = completedStory;
             GameDataManager.CurrentStage = stageID;
             GameDataManager.RecordMapStage(stageID);
