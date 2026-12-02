@@ -275,7 +275,7 @@ public class AudioManager : MonoBehaviour
     /// </summary>
     /// <param name="address">音效資源地址</param>
     /// <param name="volumeScale">音量比例 (0~1)</param>
-    public async void PlaySFX(string address, float volumeScale = 1.0f)
+    public async Task PlaySFX(string address, float volumeScale = 1.0f)
     {
         if (string.IsNullOrEmpty(address))
         {
@@ -284,11 +284,6 @@ public class AudioManager : MonoBehaviour
         }
 
         AudioClip clip = await LoadAudioClipSFX(address);
-        if (clip == null)
-        {
-            Debug.LogError($"[AudioManager] 無法載入 SFX: {address}");
-            return;
-        }
 
         PlaySFXClip(clip, volumeScale);
     }

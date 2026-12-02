@@ -11,6 +11,10 @@ public class BaseMouseEffect : MonoBehaviour, IPointerEnterHandler, IPointerExit
     [Header("State")]
     [SerializeField] private bool effectEnabled = true;
 
+    [Header("Sound")]
+    [SerializeField] private string Sound_OnMouse;
+    [SerializeField] private string Sound_Click;
+
     [Header("Bounce Settings")]
     [SerializeField] private float bounceDuration = 0.14f;
     [SerializeField] private float bounceOvershoot = 0.06f;
@@ -103,6 +107,11 @@ public class BaseMouseEffect : MonoBehaviour, IPointerEnterHandler, IPointerExit
             return;
         }
 
+        if (!string.IsNullOrEmpty(Sound_OnMouse))
+        {
+            AudioManager.Instance.PlaySFX(Sound_OnMouse);
+        }
+
         SetTargetScale(hoverScaleMultiplier);
     }
 
@@ -130,6 +139,11 @@ public class BaseMouseEffect : MonoBehaviour, IPointerEnterHandler, IPointerExit
         }
 
         isPressed = true;
+        if (!string.IsNullOrEmpty(Sound_Click))
+        {
+            AudioManager.Instance.PlaySFX(Sound_Click);
+        }
+
         SetTargetScale(pressedScaleMultiplier);
     }
 

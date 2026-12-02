@@ -53,9 +53,14 @@ public class PreparationRoomManager : MonoBehaviour
 
     void Start()
     {
+        AudioManager.Instance.PlayBGM("Daydream", true, 1.0f);
         GameDataManager.CommitSavePointStageRecords();
         MapInfoData nowMapInfo = GameDataManager.GetNowMapInfo();
-        GameDataManager.SocialPoint += nowMapInfo.addSocialPoint;
+        if(!GameDataManager.inPreparationRoom)
+        {
+            GameDataManager.inPreparationRoom = true;
+            GameDataManager.SocialPoint = nowMapInfo.addSocialPoint;
+        }
 
         PreLoadAssets();
         SetUpDoorSwitchEventTrigger();
@@ -66,9 +71,7 @@ public class PreparationRoomManager : MonoBehaviour
         });
         btn_shop.onClick.AddListener(async () =>
         {
-            GameObject shopPanelPrefab = await AddressableManager.LoadAssetAsync<GameObject>(ABconfig.GAME_PREFABS + "ShopPanel" + ".prefab");
-            GameObject shopPanelObj = Instantiate(shopPanelPrefab, transform);
-            ShopPanel shopPanel = shopPanelObj.GetComponent<ShopPanel>();
+            await UIManager.ShowPanel(ABconfig.GAME_PREFABS + "ShopPanel");
         });
         btn_changeSkill.onClick.AddListener(async () =>
         {
@@ -318,6 +321,7 @@ public class PreparationRoomManager : MonoBehaviour
         obj_leaveCheck.SetActive(true);
         leaveCheckTransform.localScale = Vector3.zero;
         leaveCheckTransform.DOScale(Vector3.one, LeaveCheckScaleDuration);
+        GameDataManager.inPreparationRoom = false;
     }
 
     void HideLeaveCheck()

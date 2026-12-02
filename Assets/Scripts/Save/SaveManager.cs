@@ -258,6 +258,7 @@ public static class SaveManager
         currentSave.isFirstOpenDiceGame = GameDataManager.isFirstOpenDiceGame;
         currentSave.tmpClearMapStageMark = GameDataManager.tmpClearMapStageMark.ToList();
         currentSave.clearMapStageMark = GameDataManager.ClearMapStageMark.ToList();
+        currentSave.triggeredStageStories = GameDataManager.TriggeredStageStories.ToList();
         
         // 存儲升級等級
         currentSave.powerUpLevel_MaxBlood = GameDataManager.GetPowerUpLevel(PowerUpType.MaxBlood);
@@ -309,6 +310,11 @@ public static class SaveManager
                 GameDataManager.isFirstOpenDiceGame = currentSave.isFirstOpenDiceGame;
                 GameDataManager.tmpClearMapStageMark = new HashSet<string>(currentSave.tmpClearMapStageMark ?? new List<string>());
                 GameDataManager.ClearMapStageMark = new HashSet<string>(currentSave.clearMapStageMark ?? new List<string>());
+                GameDataManager.TriggeredStageStories.Clear();
+                foreach (string storyMark in currentSave.triggeredStageStories ?? new List<string>())
+                {
+                    GameDataManager.TriggeredStageStories.Add(storyMark);
+                }
                 
                 // 讀取升級等級
                 GameDataManager.SetPowerUpLevel(PowerUpType.MaxBlood, currentSave.powerUpLevel_MaxBlood);

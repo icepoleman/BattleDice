@@ -73,6 +73,7 @@ public class WinLoseView : MonoBehaviour
             if (!string.IsNullOrEmpty(GameDataManager.TmpCompletedStory))
             {
                 string tmpStory = GameDataManager.TmpCompletedStory;
+                GameDataManager.TriggeredStageStories.Add(tmpStory);
                 GameDataManager.TmpCompletedStory = "";
                 EventCenter.Dispatch(StateEvent.EVENT_ENTER_AVG, tmpStory);
             }

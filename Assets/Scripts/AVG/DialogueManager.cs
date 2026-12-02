@@ -55,7 +55,6 @@ public class DialogueManager : MonoBehaviour
     private const string HINT_BUBBLE_PREFIX = "#sym:HintBubble";
 
     Animator animator;
-    bool isOpen = false;
 
     SkeletonAnimation spineCharacter;
 
@@ -65,8 +64,7 @@ public class DialogueManager : MonoBehaviour
     bool canSkip = false;
     async void Awake()
     {
-        if (isOpen) return;
-        isOpen = true;
+        GameDataManager.showCompleteStory = false;
         chatWindow.SetDatalogueManager(this);
         chatWindow_H.SetDatalogueManager(this);
         await AddressableManager.PreloadAssetAsync<GameObject>(ABconfig.AVG_PREFABS + "btn_choose" + ".prefab");

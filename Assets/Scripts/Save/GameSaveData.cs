@@ -28,6 +28,7 @@ public class GameSaveData
     public bool isFirstOpenDiceGame = true;
     public List<string> tmpClearMapStageMark = new List<string>();
     public List<string> clearMapStageMark = new List<string>();
+    public List<string> triggeredStageStories = new List<string>();
     
     // 升級等級存儲
     public int powerUpLevel_MaxBlood;

@@ -305,6 +305,7 @@ public class TreasureBoxGame : MonoBehaviour
 
     private IEnumerator RollDiceRoutine(bool isUp)
     {
+        AudioManager.Instance.PlaySFX("RollDice");
         isRolling = true;
         btn_up.interactable = false;
         btn_down.interactable = false;

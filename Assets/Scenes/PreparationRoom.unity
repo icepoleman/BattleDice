@@ -175,6 +175,8 @@ MonoBehaviour:
   pressedScaleMultiplier: 0.92
   lerpSpeed: 14
   effectEnabled: 1
+  Sound_OnMouse: 
+  Sound_Click: 
   bounceDuration: 0.14
   bounceOvershoot: 0.06
   floatingEnabled: 0
@@ -1221,6 +1223,8 @@ MonoBehaviour:
   pressedScaleMultiplier: 0.92
   lerpSpeed: 14
   effectEnabled: 1
+  Sound_OnMouse: 
+  Sound_Click: 
   bounceDuration: 0.14
   bounceOvershoot: 0.06
   floatingEnabled: 0
@@ -1469,30 +1473,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: PreparationRoom
       objectReference: {fileID: 0}
-    - target: {fileID: 2328245548739213613, guid: 6962749104001944ba3686763d62c8bf, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 3345448357941971519, guid: 6962749104001944ba3686763d62c8bf, type: 3}
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 2112721559}
-    - target: {fileID: 6097747752225047234, guid: 6962749104001944ba3686763d62c8bf, type: 3}
-      propertyPath: m_Layer
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6097747752225047234, guid: 6962749104001944ba3686763d62c8bf, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 7162341373362179020, guid: 6962749104001944ba3686763d62c8bf, type: 3}
       propertyPath: obj_leaveCheck
       value: 
       objectReference: {fileID: 1285103689}
-    - target: {fileID: 7297253509869661611, guid: 6962749104001944ba3686763d62c8bf, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 9066562542285480788, guid: 6962749104001944ba3686763d62c8bf, type: 3}
       propertyPath: m_Pivot.x
       value: 0

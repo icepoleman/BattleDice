@@ -152,6 +152,7 @@ public class MenuManager : MonoBehaviour
         //Todo 加入載入存檔
         GameDataManager.PreparationRoomStage = "1-1";//初始整備室
         GameDataManager.CurrentMap = 0;
+        GameDataManager.TriggeredStageStories.Clear();
         GameDataManager.CurrentStage = "1-1";
         GameDataManager.tmpClearMapStageMark.Add(GameDataManager.GetMapStageMark("1-1"));//初始整備室
         GameDataManager.PlayerData.currentBlood = 100;

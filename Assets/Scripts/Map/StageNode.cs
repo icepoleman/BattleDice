@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using DG.Tweening;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.PlayerLoop;
 using UnityEngine.SceneManagement;
@@ -203,6 +204,17 @@ public class StageNode : MonoBehaviour
                 currentMapHeadNode = this;
                 if (obj_mapHeadIcon != null)
                     obj_mapHeadIcon.SetActive(true);
+
+                if (!string.IsNullOrWhiteSpace(completedStory) && StageType.SavePoint == stageType)
+                {
+                    string storyMark = GameDataManager.GetMapStageMark(stageID);
+                    if (GameDataManager.TriggeredStageStories.Add(storyMark))
+                    {
+                        GameDataManager.showCompleteStory = true;
+                        SaveManager.AutoSave();
+                        EventCenter.Dispatch(MapEvent.EVENT_ENTER_STAGE_STORY, completedStory);
+                    }
+                }
                 break;
         }
         bool isOpen = currentState == StageState.Unlocked;
@@ -213,6 +225,7 @@ public class StageNode : MonoBehaviour
 
     void OnNodeClick()
     {
+        if (GameDataManager.showCompleteStory) return;
         if (currentState != StageState.Locked || GameDataManager.TestMode)
         {
             if (isMapHeadMoving)

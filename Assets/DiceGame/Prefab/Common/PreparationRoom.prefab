@@ -688,6 +688,7 @@ GameObject:
   - component: {fileID: 3426696071313775167}
   - component: {fileID: 7350234895908658023}
   - component: {fileID: 940840621534087603}
+  - component: {fileID: 7315941277225035172}
   m_Layer: 1
   m_Name: btn_edit
   m_TagString: Untagged
@@ -796,6 +797,29 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7315941277225035172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1759223850628200139}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e616edb9215e6b48ac3a75c3d1f57ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BaseMouseEffect
+  hoverScaleMultiplier: 1.08
+  pressedScaleMultiplier: 0.92
+  lerpSpeed: 14
+  effectEnabled: 1
+  Sound_OnMouse: 
+  Sound_Click: DAN
+  bounceDuration: 0.14
+  bounceOvershoot: 0.06
+  floatingEnabled: 0
+  floatingAmplitude: 8
+  floatingSpeed: 1
 --- !u!1 &1868900451790172519
 GameObject:
   m_ObjectHideFlags: 0
@@ -1507,6 +1531,8 @@ MonoBehaviour:
   pressedScaleMultiplier: 0.92
   lerpSpeed: 14
   effectEnabled: 1
+  Sound_OnMouse: WA
+  Sound_Click: 
   bounceDuration: 0.14
   bounceOvershoot: 0.06
   floatingEnabled: 0
@@ -1712,6 +1738,8 @@ MonoBehaviour:
   pressedScaleMultiplier: 0.92
   lerpSpeed: 14
   effectEnabled: 1
+  Sound_OnMouse: DAN
+  Sound_Click: changeSkill
   bounceDuration: 0.14
   bounceOvershoot: 0.06
   floatingEnabled: 0
@@ -1929,6 +1957,8 @@ MonoBehaviour:
   pressedScaleMultiplier: 0.92
   lerpSpeed: 14
   effectEnabled: 1
+  Sound_OnMouse: DAN
+  Sound_Click: DAN
   bounceDuration: 0.14
   bounceOvershoot: 0.06
   floatingEnabled: 0
@@ -2299,6 +2329,8 @@ MonoBehaviour:
   pressedScaleMultiplier: 0.92
   lerpSpeed: 14
   effectEnabled: 1
+  Sound_OnMouse: DAN
+  Sound_Click: changeSkill
   bounceDuration: 0.14
   bounceOvershoot: 0.06
   floatingEnabled: 0
@@ -2503,13 +2535,13 @@ GameObject:
   m_Component:
   - component: {fileID: 672670286090547924}
   - component: {fileID: 413899710557236351}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: URP Tonemapping disable
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &672670286090547924
 Transform:
   m_ObjectHideFlags: 0
@@ -3041,6 +3073,8 @@ MonoBehaviour:
   pressedScaleMultiplier: 0.92
   lerpSpeed: 14
   effectEnabled: 1
+  Sound_OnMouse: WA
+  Sound_Click: 
   bounceDuration: 0.14
   bounceOvershoot: 0.06
   floatingEnabled: 0
@@ -3365,6 +3399,8 @@ MonoBehaviour:
   pressedScaleMultiplier: 0.92
   lerpSpeed: 14
   effectEnabled: 1
+  Sound_OnMouse: WA
+  Sound_Click: 
   bounceDuration: 0.14
   bounceOvershoot: 0.06
   floatingEnabled: 0
@@ -3553,6 +3589,8 @@ MonoBehaviour:
   pressedScaleMultiplier: 0.92
   lerpSpeed: 14
   effectEnabled: 1
+  Sound_OnMouse: WA
+  Sound_Click: 
   bounceDuration: 0.14
   bounceOvershoot: 0.06
   floatingEnabled: 1

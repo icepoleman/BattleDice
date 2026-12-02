@@ -79,6 +79,7 @@ public class SaveLoadPanel : MonoBehaviour
                 Destroy(gameObject);
                 if(GameDataManager.CurrentStage == GameDataManager.PreparationRoomStage)
                 {
+                    GameDataManager.inPreparationRoom = true;
                     EventCenter.Dispatch(StateEvent.EVENT_ENTER_PREPARATION_ROOM);
                 }
                 else

@@ -557,6 +557,8 @@ MonoBehaviour:
   pressedScaleMultiplier: 0.92
   lerpSpeed: 14
   effectEnabled: 1
+  Sound_OnMouse: box
+  Sound_Click: changeSkill
   bounceDuration: 0.14
   bounceOvershoot: 0.06
   floatingEnabled: 0
@@ -1320,6 +1322,7 @@ GameObject:
   - component: {fileID: 6268559657467093154}
   - component: {fileID: 4809286291010185073}
   - component: {fileID: 226480003712520235}
+  - component: {fileID: 3907879614534224294}
   m_Layer: 5
   m_Name: btn_edit
   m_TagString: Untagged
@@ -1428,6 +1431,29 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3907879614534224294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5730059255761238078}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e616edb9215e6b48ac3a75c3d1f57ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BaseMouseEffect
+  hoverScaleMultiplier: 1.08
+  pressedScaleMultiplier: 0.92
+  lerpSpeed: 14
+  effectEnabled: 1
+  Sound_OnMouse: 
+  Sound_Click: Sound_Click
+  bounceDuration: 0.14
+  bounceOvershoot: 0.06
+  floatingEnabled: 0
+  floatingAmplitude: 8
+  floatingSpeed: 1
 --- !u!1 &6460141451598162163
 GameObject:
   m_ObjectHideFlags: 0

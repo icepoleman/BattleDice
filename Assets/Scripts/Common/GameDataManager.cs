@@ -15,6 +15,7 @@ public static class GameDataManager
     public static HashSet<string> tmpClearMapStageMark { get; set; } = new HashSet<string>();//紀錄當前完成關卡標記
     public static HashSet<string> ClearMapStageMark { get; set; } = new HashSet<string>();//紀錄當前完成關卡
     public static HashSet<string> ALLClearMapStageMark { get; set; } = new HashSet<string>();//總計錄
+    public static HashSet<string> TriggeredStageStories { get; } = new HashSet<string>();
 
     public static string GetMapStageMark(string stageId)
     {
@@ -87,6 +88,7 @@ public static class GameDataManager
         { "Warden", new string[] { "H_Warden_1","H_Warden_2" } }
     };
     public static int SocialPoint { get; set; } = 0;//社交點數 用於解鎖好感度關卡
+    public static bool inPreparationRoom { get; set; } = false;//是否在整備室
     public static HashSet<string> unlockedAffinityStages { get; set; } = new HashSet<string>();//已解鎖親密度關卡ID
     public static int[] charactersAffinity = { 0, 0, 0, 0 };//角色親密度
     public static int SafeRoomLevel { get; set; } = 0;//整備室等級，0 女獄卒 1 女巫 2 狼少女 3 偶像
@@ -97,6 +99,7 @@ public static class GameDataManager
     public static bool isFirstOpen = true; //避免回大廳重複調整解析度
     public static bool isFirstOpenTreasureBox = true;
     public static bool isFirstOpenDiceGame = true;
+    public static bool showCompleteStory = false; //是否顯示完成劇情
 
     public static List<MapInfoData> AllMapInfo { get; set; } = new List<MapInfoData>();
 

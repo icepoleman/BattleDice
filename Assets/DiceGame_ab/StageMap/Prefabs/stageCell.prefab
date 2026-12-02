@@ -295,7 +295,6 @@ MonoBehaviour:
   linePrefab: {fileID: 3234763430684828058, guid: acad266a77951654a97abf14508f2a82, type: 3}
   obj_completedIcon: {fileID: 4323091884188409995}
   obj_mapHeadIcon: {fileID: 6493921373039221148}
-  mapHeadMoveDuration: 0.5
   currentState: 0
   nextStageNodes:
   - {fileID: 0}
@@ -359,6 +358,8 @@ MonoBehaviour:
   pressedScaleMultiplier: 0.92
   lerpSpeed: 14
   effectEnabled: 1
+  Sound_OnMouse: WA
+  Sound_Click: LEVELUP
   bounceDuration: 0.14
   bounceOvershoot: 0.06
   floatingEnabled: 0

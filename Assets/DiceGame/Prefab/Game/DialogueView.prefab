@@ -137,6 +137,8 @@ MonoBehaviour:
   pressedScaleMultiplier: 0.92
   lerpSpeed: 14
   effectEnabled: 1
+  Sound_OnMouse: 
+  Sound_Click: DAN
   bounceDuration: 0.14
   bounceOvershoot: 0.06
   floatingEnabled: 0
@@ -692,6 +694,8 @@ MonoBehaviour:
   pressedScaleMultiplier: 0.92
   lerpSpeed: 14
   effectEnabled: 1
+  Sound_OnMouse: 
+  Sound_Click: DAN
   bounceDuration: 0.14
   bounceOvershoot: 0.06
   floatingEnabled: 0
@@ -755,6 +759,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 301cad77d05bbb545bc007e39112a464, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScreenShake
+  shakeCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &3042378850872949562
 GameObject:
   m_ObjectHideFlags: 0
@@ -1418,6 +1446,8 @@ MonoBehaviour:
   pressedScaleMultiplier: 0.92
   lerpSpeed: 14
   effectEnabled: 1
+  Sound_OnMouse: 
+  Sound_Click: DAN
   bounceDuration: 0.14
   bounceOvershoot: 0.06
   floatingEnabled: 0
@@ -1737,6 +1767,8 @@ MonoBehaviour:
   pressedScaleMultiplier: 0.92
   lerpSpeed: 14
   effectEnabled: 1
+  Sound_OnMouse: 
+  Sound_Click: DAN
   bounceDuration: 0.14
   bounceOvershoot: 0.06
   floatingEnabled: 0
@@ -2251,6 +2283,8 @@ MonoBehaviour:
   pressedScaleMultiplier: 0.92
   lerpSpeed: 14
   effectEnabled: 1
+  Sound_OnMouse: 
+  Sound_Click: DAN
   bounceDuration: 0.14
   bounceOvershoot: 0.06
   floatingEnabled: 0
@@ -2509,6 +2543,8 @@ MonoBehaviour:
   pressedScaleMultiplier: 0.92
   lerpSpeed: 14
   effectEnabled: 1
+  Sound_OnMouse: 
+  Sound_Click: DAN
   bounceDuration: 0.14
   bounceOvershoot: 0.06
   floatingEnabled: 0
@@ -2651,6 +2687,8 @@ MonoBehaviour:
   pressedScaleMultiplier: 0.92
   lerpSpeed: 14
   effectEnabled: 1
+  Sound_OnMouse: 
+  Sound_Click: DAN
   bounceDuration: 0.14
   bounceOvershoot: 0.06
   floatingEnabled: 0
@@ -2869,6 +2907,8 @@ MonoBehaviour:
   pressedScaleMultiplier: 0.92
   lerpSpeed: 14
   effectEnabled: 1
+  Sound_OnMouse: 
+  Sound_Click: DAN
   bounceDuration: 0.14
   bounceOvershoot: 0.06
   floatingEnabled: 0
@@ -3128,6 +3168,8 @@ MonoBehaviour:
   pressedScaleMultiplier: 0.92
   lerpSpeed: 14
   effectEnabled: 1
+  Sound_OnMouse: 
+  Sound_Click: DAN
   bounceDuration: 0.14
   bounceOvershoot: 0.06
   floatingEnabled: 0
@@ -3672,6 +3714,8 @@ MonoBehaviour:
   pressedScaleMultiplier: 0.92
   lerpSpeed: 14
   effectEnabled: 1
+  Sound_OnMouse: 
+  Sound_Click: DAN
   bounceDuration: 0.14
   bounceOvershoot: 0.06
   floatingEnabled: 0
