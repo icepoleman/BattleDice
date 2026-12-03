@@ -1,13 +1,10 @@
 fileFormatVersion: 2
-guid: e7f774a47a6b5e3428cb04091448762d
+guid: 647f399b2c81b3045825265b06c2cdbc
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 690243772044861111
-    second: 1-3_0
-  - first:
-      213: -3634087311700738813
-    second: 1-3_1
+      213: 5633098913258532668
+    second: darkGearBg2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -103,35 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: 1-3_0
+      name: darkGearBg2_0
       rect:
         serializedVersion: 2
         x: 4
-        y: 65
-        width: 754
-        height: 935
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7bed829bd0d349900800000000000000
-      internalID: 690243772044861111
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 1-3_1
-      rect:
-        serializedVersion: 2
-        x: 131
         y: 4
-        width: 722
-        height: 908
+        width: 843
+        height: 843
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -140,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 30db25f18d0219dc0800000000000000
-      internalID: -3634087311700738813
+      spriteID: c3fe96dbd99cc2e40800000000000000
+      internalID: 5633098913258532668
       vertices: []
       indices: 
       edges: []
@@ -160,8 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      1-3_0: 690243772044861111
-      1-3_1: -3634087311700738813
+      darkGearBg2_0: 5633098913258532668
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
