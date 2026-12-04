@@ -32,7 +32,6 @@ public class ManaRoller : MonoBehaviour, IPointerMoveHandler, IPointerExitHandle
     [SerializeField] GameObject dicePrefab = null;
     [SerializeField] Image img_rollCount = null;//擲骰次數顯示
     RectTransform rect_rollCount;
-    bool isOpen = false;
     List<ManaRollerDice> manaDiceList = new List<ManaRollerDice>();
     int maxDiceCount = 8;//最大存放骰子數量
     [Header("技能按鈕")]
@@ -57,8 +56,6 @@ public class ManaRoller : MonoBehaviour, IPointerMoveHandler, IPointerExitHandle
     }
     public async Task Init()
     {
-        if (isOpen) return;
-
         diceSprites.Clear();
         diceSprites = AtlasLoader.Instance.GetAllDiceSprites();
 
@@ -72,9 +69,9 @@ public class ManaRoller : MonoBehaviour, IPointerMoveHandler, IPointerExitHandle
         btn_turnEnd.onClick.AddListener(() => { EventCenter.Dispatch(GameEvent.EVENT_CLICK_TURN_END); });//結束回合
         btn_recycleDiceBag.onClick.AddListener(OnRecycleDiceBagClicked);
         UpdateRecycleCountUI();
-
+        maxFreezeCount = GameDataManager.PlayerData.keepDiceCount;
+        text_freezeCount.text = maxFreezeCount.ToString();
         BtnMode(manaRollerMode.Off);
-        isOpen = true;
     }
 
     void OnDestroy()
@@ -167,8 +164,6 @@ public class ManaRoller : MonoBehaviour, IPointerMoveHandler, IPointerExitHandle
         img_rollCount.sprite = diceSprites[rollCount];
 
         OpenRollCount();
-        maxFreezeCount = _keepDiceCount;
-        text_freezeCount.text = maxFreezeCount.ToString();
         maxDiceCount = GameDataManager.PlayerData.manaRollerMaxDiceCount;
         UpdateRecycleCountUI();
 

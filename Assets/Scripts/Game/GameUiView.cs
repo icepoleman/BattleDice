@@ -114,7 +114,7 @@ public class GameUiView : MonoBehaviour
         // 根據敵人ID返回不同的Y位置，這裡只是示例，你可以根據實際需求調整
         switch (enemyId)
         {
-            case 10: return 228f;
+            //case 10: return 228f;
             default: return 158f;
         }
     }
