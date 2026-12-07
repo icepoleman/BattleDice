@@ -144,8 +144,16 @@ public class StageNode : MonoBehaviour
             lineRect.localRotation = Quaternion.Euler(0f, 0f, angle);
 
             Vector2 size = lineRect.sizeDelta;
-            size.x = distance / lineRect.localScale.x;
-            lineRect.sizeDelta = size * 0.5f;
+            size.x = distance / lineRect.localScale.x * 0.5f;
+            lineRect.sizeDelta = size;
+
+            /*Image lineImage = lineObj.GetComponent<Image>();
+            if (lineImage != null)
+            {
+                string nextMark = GameDataManager.GetMapStageMark(node.name);
+                bool cleared = GameDataManager.ALLClearMapStageMark.Contains(nextMark);
+                lineImage.color = cleared ? Color.white : Color.gray;
+            }*/
         }
     }
 
