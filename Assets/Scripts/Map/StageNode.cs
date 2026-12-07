@@ -2,10 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using DG.Tweening;
-using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.PlayerLoop;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 public enum StageState
 {
@@ -44,15 +41,18 @@ public class StageNode : MonoBehaviour
     [SerializeField] private GameObject obj_completedIcon; // 用於顯示已完成路徑的物件
     [SerializeField] private GameObject obj_mapHeadIcon; // 用於顯示地圖頭的物件
     private float mapHeadMoveDuration = 1f;
-    Image stageImage;
-    Button nodeButton;
+    [Header("關卡物件")]
+    [SerializeField] Image stageImage;
+    [SerializeField] Button nodeButton;
+    [SerializeField] BaseMouseEffect mouseEffect; // 用於滑鼠效果的組件
+    [SerializeField] OnMouseOutline mouseOutline; // 用於點擊效果的組件
     public StageState currentState;
+    [Header("下一關卡")]
     [SerializeField] List<StageNode> nextStageNodes = new List<StageNode>();
     private static StageNode currentMapHeadNode;
     private static bool isMapHeadMoving;
     //[Header("滑鼠效果")]
-    private BaseMouseEffect mouseEffect; // 用於滑鼠效果的組件
-    private OnMouseOutline mouseOutline; // 用於點擊效果的組件
+
 
     string stageID => gameObject.name; // 使用 GameObject 的名稱作為關卡 ID
     void Awake()
@@ -69,7 +69,6 @@ public class StageNode : MonoBehaviour
         stageType = data.type;
         stageInfo = data.stageInfo;
         completedStory = data.completedStory;
-        stageImage = GetComponent<Image>();
         stageImage.sprite = sp_stage;
         stageImage.SetNativeSize();
     }
@@ -95,12 +94,8 @@ public class StageNode : MonoBehaviour
             EventCenter.Dispatch(MapEvent.EVENT_COMPLETE_MAP);
         }
     }
-    async void Start()
+    void Start()
     {
-        mouseEffect = GetComponent<BaseMouseEffect>();
-        mouseOutline = GetComponent<OnMouseOutline>();
-        stageImage = GetComponent<Image>();
-        nodeButton = GetComponent<Button>();
         nodeButton.onClick.AddListener(OnNodeClick);
     }
 

@@ -249,3 +249,12 @@ public class MapManager : MonoBehaviour
         return stageSpList[spriteIndex];
     }
 }
+public class MapInfoData
+{
+    public string mapID;
+    public string mapName;
+    public int chapter;
+    public int addSocialPoint;
+    public int saveRoomLevel;
+}
+
