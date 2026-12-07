@@ -20,5 +20,4 @@ public static class ABconfig
 
     //Music
     public const string MUSIC_BGM = BASE_PATH + "Music/BGM/";
-    public const string MUSIC_SFX = BASE_PATH + "Music/SFX/";
 }
