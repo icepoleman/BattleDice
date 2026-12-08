@@ -203,7 +203,7 @@ public abstract class BaseCharacterData : ICharacterData
         if (existingBuff != null)
         {
             existingBuff.SetBuffData(
-                existingBuff.usageCount + buff.usageCount,
+                existingBuff.usageCount,//使用次數不累加
                 existingBuff.duration + buff.duration);
             return;
         }

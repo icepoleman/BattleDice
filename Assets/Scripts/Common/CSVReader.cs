@@ -429,6 +429,7 @@ public class CSVReader
                 diceSides = v.Length > 7 ? ParseIntArrayStatic(v[7]) : new int[] { 1, 2, 3, 4, 5, 6 },
                 wildDiceRate = v.Length > 8 ? float.Parse(v[8]) : 0f,
                 openStage = v.Length > 9 && !string.IsNullOrWhiteSpace(v[9]) && int.TryParse(v[9], out int openStage) ? openStage : 0,
+                bgmId = v.Length > 10 && !string.IsNullOrWhiteSpace(v[10]) ? v[10] : "",
             };
 
             if (data.enemyId > 0)

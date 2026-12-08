@@ -13,9 +13,13 @@ public class WinLoseView : MonoBehaviour
     [SerializeField] TextMeshProUGUI txt_gear;
     [SerializeField] HasSkillCard skillCard;
     [SerializeField] GameObject img_key;
+    [SerializeField] GameObject obj_gold;
+    [SerializeField] GameObject obj_gear;
     public void SetData(bool isWin, List<TreasureBoxReward> rewards = null)
     {
         skillCard.gameObject.SetActive(false);
+        obj_gold.SetActive(false);
+        obj_gear.SetActive(false);
 
         if (!isWin)
         {
@@ -41,9 +45,11 @@ public class WinLoseView : MonoBehaviour
             {
                 case TreasureBoxRewardType.Gold:
                     txt_gold.text = reward.rewardValue.ToString();
+                    obj_gold.SetActive(true);
                     break;
                 case TreasureBoxRewardType.Gear:
                     txt_gear.text = reward.rewardValue.ToString();
+                    obj_gear.SetActive(true);
                     break;
                 case TreasureBoxRewardType.Skill:
                     SkillConfigData? skillReward = SkillDatabase.GetRandomTreasureSkill();

@@ -21,6 +21,7 @@ public struct EnemyConfigData
     public int[] diceSides;
     public float wildDiceRate;            // 通用骰子機率
     public int openStage;          // 開放關卡 (0 表示無限制) 用於隨機敵人格
+    public string bgmId;
 }
 
 // 敵人配置資料庫 - 從 CSV 載入

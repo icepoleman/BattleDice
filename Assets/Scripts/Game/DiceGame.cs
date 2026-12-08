@@ -55,7 +55,7 @@ public class DiceGame : MonoBehaviour
     {
         if (isOpen) return;
         isOpen = true;
-        PlayBgm(GameDataManager.TmpEnemyID.ToString());
+        PlayBgm(GameDataManager.TmpEnemyID);
         gameUiView = GetComponent<GameUiView>();
         manaRoller = GameObject.Find("ManaRoller").GetComponent<ManaRoller>();
         await manaRoller.Init();
@@ -103,17 +103,13 @@ public class DiceGame : MonoBehaviour
         }
     }
 
-    void PlayBgm(string enemyId)
+    void PlayBgm(int enemyId)
     {
+        EnemyConfigData enemyConfig = EnemyDatabase.GetEnemyConfig(enemyId);
         string bgmName = "Bgm_Battle"; // 預設BGM
-        switch (enemyId)
+        if (!string.IsNullOrEmpty(enemyConfig.bgmId))
         {
-            case "10":
-                bgmName = "Bgm_witch_fight";
-                break;
-            default:
-                bgmName = "Bgm_Battle"; // 預設BGM
-                break;
+            bgmName = enemyConfig.bgmId;
         }
         AudioManager.Instance.PlayBGM(bgmName, true, 1.0f);
     }

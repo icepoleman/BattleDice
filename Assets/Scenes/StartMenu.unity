@@ -163,7 +163,144 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!21 &175796925
+--- !u!21 &183309320
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: GridTransitionMt (Runtime) (Runtime) (Runtime) (Runtime) (Runtime) (Runtime)
+    (Runtime) (Runtime) (Runtime) (Runtime) (Runtime)
+  m_Shader: {fileID: 4800000, guid: 7a18cfaab81a28a40a29b3d5d8ca8de7, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 1
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailAlbedoMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailNormalMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _EmissionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MetallicGlossMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OcclusionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ParallaxMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SpecGlossMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AlphaClip: 0
+    - _AlphaToMask: 0
+    - _Blend: 0
+    - _BlendModePreserveSpecular: 1
+    - _BumpScale: 1
+    - _CenterYSpeedBias: 1.73
+    - _ClearCoatMask: 0
+    - _ClearCoatSmoothness: 0
+    - _ColorMask: 15
+    - _ColumnSpeedBias: 1.52
+    - _Cull: 2
+    - _Cutoff: 0.5
+    - _DetailAlbedoMapScale: 1
+    - _DetailNormalMapScale: 1
+    - _DstBlend: 0
+    - _DstBlendAlpha: 0
+    - _EffectSize: 80
+    - _EnvironmentReflections: 1
+    - _FadeIn: 0
+    - _GlossMapScale: 0
+    - _Glossiness: 0
+    - _GlossyReflections: 0
+    - _MaxScale: 1.16
+    - _Metallic: 0
+    - _OcclusionStrength: 1
+    - _Parallax: 0.005
+    - _Progress: 1
+    - _QueueOffset: 0
+    - _ReadMask: 255
+    - _ReceiveShadows: 1
+    - _Rotation: 0
+    - _Smoothness: 0.5
+    - _SmoothnessTextureChannel: 0
+    - _Softness: 0.001
+    - _SpecularHighlights: 1
+    - _SrcBlend: 1
+    - _SrcBlendAlpha: 1
+    - _Stagger: 0.499
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _Step: 0
+    - _Surface: 0
+    - _WorkflowMode: 1
+    - _WriteMask: 255
+    - _ZWrite: 1
+    m_Colors:
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _Color: {r: 0, g: 0, b: 0, a: 1}
+    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _GridCount: {r: 8, g: 8, b: 0, a: 0}
+    - _Offset: {r: 0, g: 0, b: 0, a: 0}
+    - _SpecColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &199871624
 Material:
   serializedVersion: 8
   m_ObjectHideFlags: 0
@@ -396,6 +533,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 308636508}
+  - {fileID: 589560362}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -638,7 +776,12 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!21 &565009494
+--- !u!224 &589560362 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 963916815659165974, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+  m_PrefabInstance: {fileID: 5482263915807576733}
+  m_PrefabAsset: {fileID: 0}
+--- !u!21 &1055472186
 Material:
   serializedVersion: 8
   m_ObjectHideFlags: 0
@@ -648,7 +791,7 @@ Material:
   m_Name: TransitionStripeDrop_mt (Runtime) (Runtime) (Runtime) (Runtime) (Runtime)
     (Runtime) (Runtime) (Runtime) (Runtime) (Runtime) (Runtime) (Runtime) (Runtime)
     (Runtime) (Runtime) (Runtime) (Runtime) (Runtime) (Runtime) (Runtime) (Runtime)
-    (Runtime) (Runtime) (Runtime) (Runtime)
+    (Runtime) (Runtime) (Runtime) (Runtime) (Runtime)
   m_Shader: {fileID: 4800000, guid: f5323c1ecef2a024094db3d1d68a26dd, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -762,7 +905,7 @@ Material:
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _CenterLineColor: {r: 1, g: 1, b: 1, a: 1}
-    - _Color: {r: 0.16037738, g: 0.16037738, b: 0.16037738, a: 1}
+    - _Color: {r: 0, g: 0, b: 0, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
   m_BuildTextureStacks: []
@@ -1049,7 +1192,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d21a3312e0967a244903cce0a0d84da7, type: 3}
---- !u!21 &1415590057
+--- !u!21 &1996315251
 Material:
   serializedVersion: 8
   m_ObjectHideFlags: 0
@@ -1059,7 +1202,7 @@ Material:
   m_Name: TransitionStripeDrop_mt (Runtime) (Runtime) (Runtime) (Runtime) (Runtime)
     (Runtime) (Runtime) (Runtime) (Runtime) (Runtime) (Runtime) (Runtime) (Runtime)
     (Runtime) (Runtime) (Runtime) (Runtime) (Runtime) (Runtime) (Runtime) (Runtime)
-    (Runtime) (Runtime) (Runtime)
+    (Runtime) (Runtime) (Runtime) (Runtime)
   m_Shader: {fileID: 4800000, guid: f5323c1ecef2a024094db3d1d68a26dd, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -1173,145 +1316,8 @@ Material:
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _CenterLineColor: {r: 1, g: 1, b: 1, a: 1}
-    - _Color: {r: 0.16037738, g: 0.16037738, b: 0.16037738, a: 1}
-    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _SpecColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
-  m_BuildTextureStacks: []
-  m_AllowLocking: 1
---- !u!21 &1568819364
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: GridTransitionMt (Runtime) (Runtime) (Runtime) (Runtime) (Runtime) (Runtime)
-    (Runtime) (Runtime) (Runtime)
-  m_Shader: {fileID: 4800000, guid: 7a18cfaab81a28a40a29b3d5d8ca8de7, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 1
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - _BaseMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _BumpMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _DetailAlbedoMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _DetailMask:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _DetailNormalMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _EmissionMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _MainTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _MetallicGlossMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _OcclusionMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ParallaxMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _SpecGlossMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_Lightmaps:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_LightmapsInd:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_ShadowMasks:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats:
-    - _AlphaClip: 0
-    - _AlphaToMask: 0
-    - _Blend: 0
-    - _BlendModePreserveSpecular: 1
-    - _BumpScale: 1
-    - _CenterYSpeedBias: 1.73
-    - _ClearCoatMask: 0
-    - _ClearCoatSmoothness: 0
-    - _ColorMask: 15
-    - _ColumnSpeedBias: 1.52
-    - _Cull: 2
-    - _Cutoff: 0.5
-    - _DetailAlbedoMapScale: 1
-    - _DetailNormalMapScale: 1
-    - _DstBlend: 0
-    - _DstBlendAlpha: 0
-    - _EffectSize: 80
-    - _EnvironmentReflections: 1
-    - _FadeIn: 0
-    - _GlossMapScale: 0
-    - _Glossiness: 0
-    - _GlossyReflections: 0
-    - _MaxScale: 1.16
-    - _Metallic: 0
-    - _OcclusionStrength: 1
-    - _Parallax: 0.005
-    - _Progress: 1
-    - _QueueOffset: 0
-    - _ReadMask: 255
-    - _ReceiveShadows: 1
-    - _Rotation: 0
-    - _Smoothness: 0.5
-    - _SmoothnessTextureChannel: 0
-    - _Softness: 0.001
-    - _SpecularHighlights: 1
-    - _SrcBlend: 1
-    - _SrcBlendAlpha: 1
-    - _Stagger: 0.499
-    - _Stencil: 0
-    - _StencilComp: 8
-    - _StencilOp: 0
-    - _Step: 0
-    - _Surface: 0
-    - _WorkflowMode: 1
-    - _WriteMask: 255
-    - _ZWrite: 1
-    m_Colors:
-    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 0, g: 0, b: 0, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _GridCount: {r: 8, g: 8, b: 0, a: 0}
-    - _Offset: {r: 0, g: 0, b: 0, a: 0}
     - _SpecColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
@@ -1424,10 +1430,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1507089650732580605, guid: 69f8eea3eb9f7a648be1e87807629be8, type: 3}
-      propertyPath: currentProgress
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2370835719113642645, guid: 69f8eea3eb9f7a648be1e87807629be8, type: 3}
       propertyPath: m_Name
       value: StateManager
@@ -1435,7 +1437,7 @@ PrefabInstance:
     - target: {fileID: 5067342950003991804, guid: 69f8eea3eb9f7a648be1e87807629be8, type: 3}
       propertyPath: m_Material
       value: 
-      objectReference: {fileID: 1568819364}
+      objectReference: {fileID: 199871624}
     - target: {fileID: 7724683107918115209, guid: 69f8eea3eb9f7a648be1e87807629be8, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2.56364
@@ -1479,12 +1481,149 @@ PrefabInstance:
     - target: {fileID: 8157196517804591492, guid: 69f8eea3eb9f7a648be1e87807629be8, type: 3}
       propertyPath: m_Material
       value: 
-      objectReference: {fileID: 1415590057}
+      objectReference: {fileID: 1996315251}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 69f8eea3eb9f7a648be1e87807629be8, type: 3}
+--- !u!1001 &5482263915807576733
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 235587248}
+    m_Modifications:
+    - target: {fileID: 963916815659165974, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 963916815659165974, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 963916815659165974, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 963916815659165974, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 963916815659165974, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 963916815659165974, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 963916815659165974, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 963916815659165974, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 963916815659165974, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 963916815659165974, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 963916815659165974, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -12960
+      objectReference: {fileID: 0}
+    - target: {fileID: 963916815659165974, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 963916815659165974, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 963916815659165974, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 963916815659165974, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 963916815659165974, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -169.07327
+      objectReference: {fileID: 0}
+    - target: {fileID: 963916815659165974, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 1543.6958
+      objectReference: {fileID: 0}
+    - target: {fileID: 963916815659165974, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 963916815659165974, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 963916815659165974, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2042863326427683499, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 306.69998
+      objectReference: {fileID: 0}
+    - target: {fileID: 3035200565046017868, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3035200565046017868, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3035200565046017868, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 3035200565046017868, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -239.45
+      objectReference: {fileID: 0}
+    - target: {fileID: 7458249504613231039, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7458249504613231039, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7458249504613231039, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 7458249504613231039, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -75
+      objectReference: {fileID: 0}
+    - target: {fileID: 8224091057308847383, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_Name
+      value: winLosePanel
+      objectReference: {fileID: 0}
+    - target: {fileID: 8224091057308847383, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7bc142ede69e44a458ff7dade0c10f4b, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
