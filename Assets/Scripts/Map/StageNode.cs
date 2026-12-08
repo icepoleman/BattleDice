@@ -147,13 +147,13 @@ public class StageNode : MonoBehaviour
             size.x = distance / lineRect.localScale.x * 0.5f;
             lineRect.sizeDelta = size;
 
-            Image lineImage = lineObj.GetComponent<Image>();
+            /*Image lineImage = lineObj.GetComponent<Image>();
             if (lineImage != null)
             {
                 string nextMark = GameDataManager.GetMapStageMark(node.name);
                 bool cleared = GameDataManager.ALLClearMapStageMark.Contains(nextMark);
                 lineImage.color = cleared ? Color.white : Color.gray;
-            }
+            }*/
         }
     }
 
