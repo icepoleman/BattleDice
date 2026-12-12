@@ -85,6 +85,7 @@ public class StateManager : MonoBehaviour
         EventCenter.AddListener(StateEvent.EVENT_GET_KEY, OnGetKey);
         EventCenter.AddListener(MapEvent.EVENT_OPEN_TREASURE_BOX, OnOpenTreasureBox);
         EventCenter.AddListener(StateEvent.EVENT_SHOW_HINT_BUBBLE, OnShowHintBubble);
+        EventCenter.AddListener(StateEvent.EVENT_ENTER_CG_ROOM, OnEnterCgRoom);
         // 添加其他事件監聽...
     }
     void RemoveEventListeners()
@@ -108,6 +109,7 @@ public class StateManager : MonoBehaviour
         EventCenter.RemoveListener(StateEvent.EVENT_GET_KEY, OnGetKey);
         EventCenter.RemoveListener(MapEvent.EVENT_OPEN_TREASURE_BOX, OnOpenTreasureBox);
         EventCenter.RemoveListener(StateEvent.EVENT_SHOW_HINT_BUBBLE, OnShowHintBubble);
+        EventCenter.RemoveListener(StateEvent.EVENT_ENTER_CG_ROOM, OnEnterCgRoom);
     }
 
     void OnOpenTreasureBox(object[] param)
@@ -123,6 +125,10 @@ public class StateManager : MonoBehaviour
             string hintText = param.Length > 0 ? param[0].ToString() : "提示訊息";
             hintBubbleComponent.SetUp(hintText);
         }
+    }
+    void OnEnterCgRoom(object[] param)
+    {
+        SceneLoader.LoadSceneWithDelay("CgRoom", () => ChangeState(GameState.AVG));
     }
     // 切換遊戲狀態
     void ChangeState(GameState newState)

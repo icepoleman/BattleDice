@@ -10,7 +10,7 @@ public class ShopPanel : MonoBehaviour
     [SerializeField] Transform skillCardParent;
     [SerializeField] TextMeshProUGUI text_gold;
     [SerializeField] Button btn_close;
-
+    [SerializeField] GameObject obj_sellAll;
     List<ShopSkillCard> skillCards = new List<ShopSkillCard>();
 
     void Start()
@@ -19,11 +19,11 @@ public class ShopPanel : MonoBehaviour
         RefreshGoldDisplay();
         GenerateShopItems();
     }
-   /*public void SetUp(string _shopTag = "MajoShop")
-    {
-        shopTag = _shopTag;
-        GenerateShopItems();
-    }*/
+    /*public void SetUp(string _shopTag = "MajoShop")
+     {
+         shopTag = _shopTag;
+         GenerateShopItems();
+     }*/
 
     void RefreshGoldDisplay()
     {
@@ -44,7 +44,7 @@ public class ShopPanel : MonoBehaviour
 
         // 移除已擁有的技能
         shopSkills.RemoveAll(s => ownedSkillIDs.Contains(s.skillID));
-
+        obj_sellAll.SetActive(shopSkills.Count == 0);
         foreach (var skillConfig in shopSkills)
         {
             CreateSkillCard(skillConfig);

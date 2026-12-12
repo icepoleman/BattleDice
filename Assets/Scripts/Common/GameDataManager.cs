@@ -81,12 +81,18 @@ public static class GameDataManager
     public static HashSet<string> unlocked_H_Stages { get; set; } = new HashSet<string>();//已解鎖 H 關卡ID
     public static Dictionary<string, string[]> H_Stages_Affinity { get; set; } = new Dictionary<string, string[]>
     {
+        { "JailerGirl", new string[] { "H_JailerGirl_0","H_JailerGirl_1" } },
+        { "Witch", new string[] { "H_Witch_1","H_Witch_2" } },
+        { "WolfGirl", new string[] { "H_WolfGirl_1","H_WolfGirl_2" } },
+        { "Idol", new string[] { "H_Idol_1" } },
+        { "Warden", new string[] { } }
+    };/*   {
         { "JailerGirl", new string[] { "H_JailerGirl_0","H_JailerGirl_1","H_JailerGirl_2" } },
         { "Witch", new string[] { "H_Witch_1","H_Witch_2" } },
         { "WolfGirl", new string[] { "H_WolfGirl_1","H_WolfGirl_2" } },
         { "Idol", new string[] { "H_Idol_1","H_Idol_2" } },
         { "Warden", new string[] { "H_Warden_1","H_Warden_2" } }
-    };
+    };*/
     public static int SocialPoint { get; set; } = 0;//社交點數 用於解鎖好感度關卡
     public static bool inPreparationRoom { get; set; } = false;//是否在整備室
     public static HashSet<string> unlockedAffinityStages { get; set; } = new HashSet<string>();//已解鎖親密度關卡ID

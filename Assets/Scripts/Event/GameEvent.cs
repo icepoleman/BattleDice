@@ -44,6 +44,7 @@ public class StateEvent
     public const string EVENT_SETTING_CHANGED = "StateEvent_SettingChanged";//設定變更後通知
     public const string EVENT_ENTER_END_SCENE = "StateEvent_EnterEndScene";//進入結算畫面
     public const string EVENT_ENTER_H_ROOM = "StateEvent_EnterHRoom";//進入H房間
+    public const string EVENT_ENTER_CG_ROOM = "StateEvent_EnterCgRoom";//進入CG房間
 
     // 全域資源事件
     public const string EVENT_GET_GOLD = "StateEvent_GetGold"; //取得金幣通知

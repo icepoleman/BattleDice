@@ -25,6 +25,7 @@ public class MenuManager : MonoBehaviour
     [SerializeField] Button btn_setting;
     [SerializeField] Button btn_creator;
     [SerializeField] Button btn_exitGame;
+    [SerializeField] Button btn_all_H_Scene;
     [Header("開發人員名單")]
     [SerializeField] creatorPanelPopup creatorPanelPopup;
     [Header("表演用")]
@@ -43,26 +44,25 @@ public class MenuManager : MonoBehaviour
         btn_newGame.onClick.AddListener(OnNewGameClicked);
         btn_exitGame.onClick.AddListener(() =>
         {
-            AudioManager.Instance.PlaySFX("Sound_Click1");
             Application.Quit();
         });
         btn_continue.onClick.AddListener(async () =>
         {
             GameObject loadPanel = await UIManager.ShowCommonPanel("SaveLoadPanel");
             loadPanel.GetComponent<SaveLoadPanel>().SetUp(SaveLoadPanel.PanelType.Load);
-            AudioManager.Instance.PlaySFX("Sound_Click1");
         });
         btn_setting.onClick.AddListener(async () =>
         {
-            AudioManager.Instance.PlaySFX("Sound_Click1");
             await UIManager.ShowCommonPanel("SetPanel");
         });
         btn_creator.onClick.AddListener(() =>
         {
-            AudioManager.Instance.PlaySFX("Sound_Click1");
             creatorPanelPopup.OpenPanel();
         });
-
+        btn_all_H_Scene.onClick.AddListener(() =>
+        {
+            EventCenter.Dispatch(StateEvent.EVENT_ENTER_CG_ROOM);
+        });
         btn_continue.interactable = SaveManager.HasAnySave();
 
         // TEST

@@ -53,7 +53,7 @@ public class PreparationRoomManager : MonoBehaviour
 
     void Start()
     {
-        AudioManager.Instance.PlayBGM("Daydream", true, 1.0f);
+        AudioManager.Instance.PlayBGM("Bgm_CgRoom", true, 1.0f);
         GameDataManager.CommitSavePointStageRecords();
         MapInfoData nowMapInfo = GameDataManager.GetNowMapInfo();
         if(!GameDataManager.inPreparationRoom)
