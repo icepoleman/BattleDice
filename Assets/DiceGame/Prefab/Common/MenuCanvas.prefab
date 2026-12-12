@@ -386,6 +386,10 @@ MonoBehaviour:
   floatingEnabled: 0
   floatingAmplitude: 8
   floatingSpeed: 1
+  rotationEnabled: 0
+  rotationAmplitude: 8
+  rotationSpeed: 1
+  rotationLerpSpeed: 8
 --- !u!1 &2216012526166888706
 GameObject:
   m_ObjectHideFlags: 0
@@ -605,6 +609,10 @@ MonoBehaviour:
   floatingEnabled: 0
   floatingAmplitude: 8
   floatingSpeed: 1
+  rotationEnabled: 0
+  rotationAmplitude: 8
+  rotationSpeed: 1
+  rotationLerpSpeed: 8
 --- !u!1 &2593820527246270056
 GameObject:
   m_ObjectHideFlags: 0
@@ -749,6 +757,10 @@ MonoBehaviour:
   floatingEnabled: 0
   floatingAmplitude: 8
   floatingSpeed: 1
+  rotationEnabled: 0
+  rotationAmplitude: 8
+  rotationSpeed: 1
+  rotationLerpSpeed: 8
 --- !u!1 &2713966550203521959
 GameObject:
   m_ObjectHideFlags: 0
@@ -1012,10 +1024,10 @@ RectTransform:
   - {fileID: 7851215257358490004}
   - {fileID: 5448390225817517882}
   - {fileID: 1476157687028904962}
+  - {fileID: 6006274300256686183}
   - {fileID: 1895599927652403074}
   - {fileID: 4812268635972473839}
   - {fileID: 4606738575728092282}
-  - {fileID: 6006274300256686183}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1516,6 +1528,10 @@ MonoBehaviour:
   floatingEnabled: 0
   floatingAmplitude: 8
   floatingSpeed: 1
+  rotationEnabled: 0
+  rotationAmplitude: 8
+  rotationSpeed: 1
+  rotationLerpSpeed: 8
 --- !u!1 &8013533328225537841
 GameObject:
   m_ObjectHideFlags: 0
@@ -1735,6 +1751,10 @@ MonoBehaviour:
   floatingEnabled: 0
   floatingAmplitude: 8
   floatingSpeed: 1
+  rotationEnabled: 0
+  rotationAmplitude: 8
+  rotationSpeed: 1
+  rotationLerpSpeed: 8
 --- !u!1 &8502066970043421988
 GameObject:
   m_ObjectHideFlags: 0
@@ -1879,6 +1899,10 @@ MonoBehaviour:
   floatingEnabled: 0
   floatingAmplitude: 8
   floatingSpeed: 1
+  rotationEnabled: 0
+  rotationAmplitude: 8
+  rotationSpeed: 1
+  rotationLerpSpeed: 8
 --- !u!1001 &6534758909988696664
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -77,6 +77,7 @@ public class PowerUpItemView : MonoBehaviour
     /// </summary>
     void OnUpgradeButtonClick()
     {
+        AudioManager.Instance.PlaySFX("LEVELUP");
         onUpgradeCallback?.Invoke(powerUpType);
     }
 }

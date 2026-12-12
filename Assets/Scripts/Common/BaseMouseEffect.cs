@@ -24,14 +24,24 @@ public class BaseMouseEffect : MonoBehaviour, IPointerEnterHandler, IPointerExit
     [SerializeField] private float floatingAmplitude = 8f;
     [SerializeField] private float floatingSpeed = 1f;
 
+    [Header("Rotation Settings")]
+    [SerializeField] private bool rotationEnabled;
+    [SerializeField] private float rotationAmplitude = 8f;
+    [SerializeField] private float rotationSpeed = 1f;
+    [SerializeField] private float rotationLerpSpeed = 8f;
+
     private Transform scaleTarget;
     private RectTransform rectTransform;
     private Vector3 originalScale;
     private Vector3 targetScale;
+    private Quaternion originalLocalRotation;
     private Vector2 originalAnchoredPosition;
     private float floatingTime;
+    private float rotationTime;
+    private float currentRotationOffset;
     private bool isPointerOver;
     private bool hasAppliedFloatingOffset;
+    private bool hasAppliedRotationOffset;
     private bool isPressed;
     private bool isBouncing;
     private Coroutine bounceRoutine;
@@ -53,17 +63,22 @@ public class BaseMouseEffect : MonoBehaviour, IPointerEnterHandler, IPointerExit
         scaleTarget = rectTransform != null ? rectTransform : transform;
         originalScale = scaleTarget.localScale;
         targetScale = originalScale;
+        originalLocalRotation = transform.localRotation;
         originalAnchoredPosition = rectTransform != null ? rectTransform.anchoredPosition : Vector2.zero;
     }
 
     private void OnEnable()
     {
         scaleTarget.localScale = originalScale;
+        transform.localRotation = originalLocalRotation;
         targetScale = originalScale;
         isPressed = false;
         isBouncing = false;
         isPointerOver = false;
         floatingTime = 0f;
+        rotationTime = 0f;
+        currentRotationOffset = 0f;
+        hasAppliedRotationOffset = false;
         if (hasAppliedFloatingOffset && rectTransform != null)
         {
             Vector2 position = rectTransform.anchoredPosition;
@@ -78,6 +93,7 @@ public class BaseMouseEffect : MonoBehaviour, IPointerEnterHandler, IPointerExit
         if (!effectEnabled)
         {
             UpdateFloating();
+            UpdateRotation();
             return;
         }
 
@@ -92,6 +108,7 @@ public class BaseMouseEffect : MonoBehaviour, IPointerEnterHandler, IPointerExit
         }
 
         UpdateFloating();
+        UpdateRotation();
     }
 
     public void OnPointerEnter(PointerEventData eventData)
@@ -276,5 +293,35 @@ public class BaseMouseEffect : MonoBehaviour, IPointerEnterHandler, IPointerExit
         position.y = originalAnchoredPosition.y + Mathf.Sin(floatingTime * floatingSpeed) * floatingAmplitude;
         rectTransform.anchoredPosition = position;
         hasAppliedFloatingOffset = true;
+    }
+
+    private void UpdateRotation()
+    {
+        if (!rotationEnabled)
+        {
+            if (hasAppliedRotationOffset)
+            {
+                transform.localRotation = originalLocalRotation;
+                currentRotationOffset = 0f;
+                hasAppliedRotationOffset = false;
+            }
+
+            return;
+        }
+
+        if (!isPointerOver)
+        {
+            rotationTime += Time.deltaTime;
+        }
+
+        float targetOffset = isPointerOver
+            ? 0f
+            : Mathf.Sin(rotationTime * rotationSpeed) * rotationAmplitude;
+        currentRotationOffset = Mathf.LerpAngle(
+            currentRotationOffset,
+            targetOffset,
+            Time.deltaTime * rotationLerpSpeed);
+        transform.localRotation = originalLocalRotation * Quaternion.Euler(0f, 0f, currentRotationOffset);
+        hasAppliedRotationOffset = true;
     }
 }

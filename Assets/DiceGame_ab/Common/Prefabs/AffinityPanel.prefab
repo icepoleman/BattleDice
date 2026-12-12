@@ -1215,7 +1215,7 @@ GameObject:
   - component: {fileID: 5761389922501091142}
   - component: {fileID: 519791589127265574}
   - component: {fileID: 2934557578594031023}
-  - component: {fileID: 6360229290080290602}
+  - component: {fileID: 5548622963903316608}
   m_Layer: 6
   m_Name: btn_loveEvent
   m_TagString: Untagged
@@ -1324,7 +1324,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &6360229290080290602
+--- !u!114 &5548622963903316608
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1333,11 +1333,24 @@ MonoBehaviour:
   m_GameObject: {fileID: 6473603676352101009}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: be8f839571dfd984d8838029201088a2, type: 3}
+  m_Script: {fileID: 11500000, guid: 5e616edb9215e6b48ac3a75c3d1f57ac, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BaseMouseEffectShake
-  shakeAngle: 5
-  shakeDuration: 0.5
+  m_EditorClassIdentifier: Assembly-CSharp::BaseMouseEffect
+  hoverScaleMultiplier: 1.08
+  pressedScaleMultiplier: 0.92
+  lerpSpeed: 14
+  effectEnabled: 1
+  Sound_OnMouse: 
+  Sound_Click: DAN
+  bounceDuration: 0.14
+  bounceOvershoot: 0.06
+  floatingEnabled: 0
+  floatingAmplitude: 8
+  floatingSpeed: 1
+  rotationEnabled: 1
+  rotationAmplitude: 8
+  rotationSpeed: 3
+  rotationLerpSpeed: 8
 --- !u!1 &6571378888187785602
 GameObject:
   m_ObjectHideFlags: 0

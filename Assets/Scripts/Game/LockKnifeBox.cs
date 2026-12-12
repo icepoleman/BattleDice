@@ -4,12 +4,12 @@ using UnityEngine;
 public class LockKnifeBox : MonoBehaviour
 {
     const float FanMinAngle = 0f;
-    const float FanMaxAngle = -60f;
+    const float FanMaxAngle = -50f;
     const float FanDuration = 0.4f;
     const float FanStagger = 0.04f;
     const float BobHeight = 20f;
     const float BobHalfDuration = 0.22f;
-    const float BobRoundDelay = 0.45f;
+    const float BobRoundDelay = 1f;
 
     [SerializeField] private RectTransform[] rect_lockKnifeList;
     Vector2[] restAnchoredPositions;
@@ -18,23 +18,9 @@ public class LockKnifeBox : MonoBehaviour
 
     void Start()
     {
-        SetUp(6);
+       // SetUp(6);
     }
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.U))
-        {
-            UpdateLockKnife(3);
-        }
-        if (Input.GetKeyDown(KeyCode.I))
-        {
-            UpdateLockKnife(4);
-        }
-        if (Input.GetKeyDown(KeyCode.O))
-        {
-            UpdateLockKnife(5);
-        }
-    }
+
     void OnDestroy()
     {
         if (bobLoop != null)
@@ -51,7 +37,26 @@ public class LockKnifeBox : MonoBehaviour
     public void UpdateLockKnife(int lockCount)
     {
         EnsureBobBuffers();
-        ApplyFan(lockCount, false);
+        ApplyVisibility(lockCount);
+    }
+
+    void ApplyVisibility(int lockCount)
+    {
+        if (rect_lockKnifeList == null || rect_lockKnifeList.Length == 0)
+            return;
+
+        int count = Mathf.Clamp(lockCount, 0, rect_lockKnifeList.Length);
+        for (int i = 0; i < rect_lockKnifeList.Length; i++)
+        {
+            RectTransform knife = rect_lockKnifeList[i];
+            if (knife == null)
+                continue;
+
+            bool visible = i < count;
+            knife.gameObject.SetActive(visible);
+            if (visible)
+                ApplyBob(i);
+        }
     }
 
     void ApplyFan(int lockCount, bool unfoldFromZero)

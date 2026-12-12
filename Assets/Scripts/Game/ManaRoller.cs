@@ -24,6 +24,7 @@ public class ManaRoller : MonoBehaviour, IPointerMoveHandler, IPointerExitHandle
     Button btn_turnEnd = null;//結束回合按鈕
     [Header("鎖骰數量")]
     [SerializeField] Text text_freezeCount;
+    [SerializeField] LockKnifeBox lockKnifeBox;
     Transform rollDiceParent;    //骰子生成位置
     int maxFreezeCount; //最大凍結數量
     int rollCount = 0; //最大擲骰次數
@@ -71,6 +72,7 @@ public class ManaRoller : MonoBehaviour, IPointerMoveHandler, IPointerExitHandle
         UpdateRecycleCountUI();
         maxFreezeCount = GameDataManager.PlayerData.keepDiceCount;
         text_freezeCount.text = maxFreezeCount.ToString();
+        lockKnifeBox.SetUp(maxFreezeCount);
         BtnMode(manaRollerMode.Off);
     }
 
@@ -225,6 +227,7 @@ public class ManaRoller : MonoBehaviour, IPointerMoveHandler, IPointerExitHandle
     }
     public async void RollDices()
     {
+        AudioManager.Instance.PlaySFX("Sound_RollDice");
         rollCount--;
         img_rollCount.sprite = diceSprites[rollCount];
         btn_roll.interactable = false; // 立即禁用按鈕
@@ -380,6 +383,7 @@ public class ManaRoller : MonoBehaviour, IPointerMoveHandler, IPointerExitHandle
         }
 
         text_freezeCount.text = (maxFreezeCount - freezeCount).ToString();
+        lockKnifeBox.UpdateLockKnife(maxFreezeCount - freezeCount);
         UpdateRecycleCountUI();
     }
 
@@ -409,6 +413,7 @@ public class ManaRoller : MonoBehaviour, IPointerMoveHandler, IPointerExitHandle
                     freezeCount--;
                 }
                 text_freezeCount.text = (maxFreezeCount - freezeCount).ToString();
+                lockKnifeBox.UpdateLockKnife(maxFreezeCount - freezeCount);
                 clickedDice.ToggleSelect();
                 // 通知選取狀態變更
                 EventCenter.Dispatch(GameEvent.EVENT_DICE_SELECTION_CHANGED, GetSelectedDiceValues());
@@ -436,6 +441,7 @@ public class ManaRoller : MonoBehaviour, IPointerMoveHandler, IPointerExitHandle
                     }
                 }
                 text_freezeCount.text = (maxFreezeCount - freezeCount).ToString();
+                lockKnifeBox.UpdateLockKnife(maxFreezeCount - freezeCount);
             }
             , diceSprites.ToArray()
             , diceMtl

@@ -9,7 +9,7 @@ public class ManaRollerDice : MonoBehaviour, IPointerClickHandler, IPointerEnter
 {
     [SerializeField] Image diceImage;
     [SerializeField] Button diceButton;
-    [SerializeField] Animator anim_lock;
+    [SerializeField] GameObject obj_lock;
     [SerializeField] GameObject obj_diceDestroyEffect;
     Action<ManaRollerDice> clickCallback;  // 改為傳遞自己
     Action<ManaRollerDice> rightClickCallback;
@@ -172,9 +172,18 @@ public class ManaRollerDice : MonoBehaviour, IPointerClickHandler, IPointerEnter
     {
         isFrozen = frozen;
         SetSelected(false);
-        anim_lock.SetBool("lock", isFrozen);
+        obj_lock.SetActive(isFrozen);
         transform.DOKill();
         transform.localScale = Vector3.one;
+        float targetZ = frozen ? UnityEngine.Random.Range(-20f, 20f) : 0f;
+        transform.localRotation = Quaternion.Euler(0f, 0f, targetZ);
+        if (frozen)
+        {
+            AudioManager.Instance.PlaySFX("Sound_KnifeLock");
+            GameObject effect = Instantiate(obj_diceDestroyEffect);
+            effect.transform.position = transform.position;
+            effect.transform.localScale = new Vector3(1f, 1f, 1f);
+        }
     }
 
     public bool IsFrozen()
@@ -189,7 +198,6 @@ public class ManaRollerDice : MonoBehaviour, IPointerClickHandler, IPointerEnter
         GameObject effect = Instantiate(obj_diceDestroyEffect);
         effect.transform.position = transform.position;
         effect.transform.localScale = new Vector3(1f, 1f, 1f);
-        Destroy(effect, 2f);
         Destroy(gameObject); // 銷毀骰子物件
     }
 }
