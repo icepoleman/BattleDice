@@ -1,5 +1,5 @@
 ﻿Chapter,Character,Dialogue,Portrait,Pos,ChoiceText,JumpTo,Camera,Anim,Flag,Background,Tag,Sound
-H_Wolfgirl_2,,<深夜>,,,,,,,,bg_jail,,Bgm_Story1
+H_Wolfgirl_2,,<深夜>,,,,,,,,bg_jail,,Bgm_H_Room
 ,,火堆只剩下一點餘燼。,,,,,,,,,,
 ,,夥伴們都已經睡下了。,,,,,,,,,,
 ,Hero,(睡不著...),,,,,,,,,,
@@ -114,7 +114,7 @@ H_Wolfgirl_2,,<深夜>,,,,,,,,bg_jail,,Bgm_Story1
 ,WolfGirl,不是為了族裡。,shy,,,,,,,,,
 ,Hero,...嗯。,,,,,,,,,,
 ,Hero,我知道了。,,,,,,,,,,
-,,真琴強硬的跨坐了上來。,,,,,,,Spine_WolfgirlH_01.prefab,bg_wolf_H2,,
+,,真琴強硬的跨坐了上來。,,,,,,,Spine_WolfGirl_H2.prefab,bg_wolf_H2,,
 ,,龐大的兇物從褲襠內露了出來。,,,,,,,SpineAnim_A,,,
 ,,兩人的身體隨著呼吸一同起伏。,,,,,,,,,,
 ,WolfGirl,真是奇妙的緣分。,,,,,,,,,,
@@ -154,7 +154,7 @@ H_Wolfgirl_2,,<深夜>,,,,,,,,bg_jail,,Bgm_Story1
 ,,真琴撫摸著自己的腹部。,,,,,,,,,,
 ,,彷彿意猶未竟般喘著氣。,,,,,,,,,,
 ,Hero,天色不早了，我們也休息吧…,,,,,,,,,,
-,,牢房裡只剩下兩個人的呼吸聲。,,,,,,,Spine_WolfgirlH_01.prefab,bg_jail,,
+,,牢房裡只剩下兩個人的呼吸聲。,,,,,,,Spine_WolfGirl_H2.prefab,bg_jail,,
 ,WolfGirl,哈...哈...,shy,Center,,,,,,,,
 ,Hero,還好嗎?,,,,,,,,,,
 ,WolfGirl,嗯...,happy,,,,,,,,,

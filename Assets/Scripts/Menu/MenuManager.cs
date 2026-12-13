@@ -40,6 +40,7 @@ public class MenuManager : MonoBehaviour
     }
     private void Start()
     {
+        GameDataManager.OnCgRoom = false;
         SteamAchievementManager.Instance.UnlockAchievement("TEST_001");//test
         btn_newGame.onClick.AddListener(OnNewGameClicked);
         btn_exitGame.onClick.AddListener(() =>

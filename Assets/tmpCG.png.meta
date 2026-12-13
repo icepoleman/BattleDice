@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 7830777444ffafe4e9aa5e629d19e61f
+guid: 4bba3189735537e49aea195c80634e87
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6905346910850423315
-    second: HCG_Pic_WolfGirl_1_off_0
+      213: -8601269216681211500
+    second: tmpCG_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: HCG_Pic_WolfGirl_1_off_0
+      name: tmpCG_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 750
-        height: 520
+        width: 3840
+        height: 2160
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: de56be712974b20a0800000000000000
-      internalID: -6905346910850423315
+      spriteID: 499c63a083722a880800000000000000
+      internalID: -8601269216681211500
       vertices: []
       indices: 
       edges: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      HCG_Pic_WolfGirl_1_off_0: -6905346910850423315
+      tmpCG_0: -8601269216681211500
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

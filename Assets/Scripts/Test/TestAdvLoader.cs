@@ -12,7 +12,7 @@ public class TestAdvLoader : MonoBehaviour
 
     private void Start()
     {
-        GameDataManager.TestAVGMode = true;
+
         RefreshAdvList();
 
         dropdown_advList.onValueChanged.AddListener(index =>

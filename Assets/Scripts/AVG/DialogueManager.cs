@@ -212,20 +212,19 @@ public class DialogueManager : MonoBehaviour
             return;
         }
 
-        if (nowChapter != CHAPTER && GameDataManager.TestAVGMode)
-        {
-            isOver = true;
-            EventCenter.Dispatch(StateEvent.EVENT_BACK_PREVIOUS_SCENE);
-
-            return;
-        }
-
         switch (nowChapter)
         {
             case "END":
                 Debug.Log("劇情結束");
                 isOver = true;
-                EventCenter.Dispatch(StateEvent.EVENT_BACK_PREVIOUS_SCENE);
+                if (GameDataManager.OnCgRoom)
+                {
+                    EventCenter.Dispatch(StateEvent.EVENT_ENTER_CG_ROOM);
+                }
+                else
+                {
+                    EventCenter.Dispatch(StateEvent.EVENT_BACK_PREVIOUS_SCENE);
+                }
 
                 return;
             case "BATTLE":
@@ -872,6 +871,7 @@ public class DialogueManager : MonoBehaviour
     public async void AnimShootEnd()
     {
         Debug.LogError("Spine動畫播放結束事件");
+        AudioManager.Instance.PlaySFX("Sound_Shot");
         if (isWaitingAfterShootEnd) return;
 
         isWaitingAfterShootEnd = true;
