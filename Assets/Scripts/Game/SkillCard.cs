@@ -34,7 +34,7 @@ public class SkillCard : MonoBehaviour
             tog_skillChoose.group = _toggleGroup;
             tog_skillChoose.isOn = false;
             img_skillIcon.material = null;
-            ApplyToggleScale(0.6f);
+            ApplyToggleScale(0.7f);
             return;
         }
 
@@ -50,23 +50,24 @@ public class SkillCard : MonoBehaviour
             if (!isOn)
             {
                 img_skillIcon.material = null;
-                ApplyToggleScale(0.6f);
+                ApplyToggleScale(0.7f);
                 return;
             }
+            AudioManager.Instance.PlaySFX("WA");
             img_skillIcon.material = selectMaterial;
-            ApplyToggleScale(1f);
+            ApplyToggleScale(0.8f);
             EventCenter.Dispatch(GameEvent.EVENT_SELECT_SKILL, _skillData);
         });
 
         if (tog_skillChoose.isOn)
         {
             img_skillIcon.material = selectMaterial;
-            ApplyToggleScale(1f);
+            ApplyToggleScale(0.7f);
         }
         else
         {
             img_skillIcon.material = null;
-            ApplyToggleScale(0.6f);
+            ApplyToggleScale(0.7f);
         }
     }
 

@@ -1,7 +1,5 @@
 using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
-using Unity.ProjectAuditor.Editor;
 public class RoleCgItem : MonoBehaviour
 {
     [SerializeField] private string roleName;

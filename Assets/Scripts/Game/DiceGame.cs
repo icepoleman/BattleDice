@@ -227,7 +227,7 @@ public class DiceGame : MonoBehaviour
         {
             enemyDiceResult = enemyData.RollDice();
         }
-
+        AudioManager.Instance.PlaySFX("Sound_RollDice");
         // 兩邊同時擲骰並播放動畫，等雙方都完成後再繼續
         await Task.WhenAll(
             gameUiView.ShowDice(playerDiceResult, true),

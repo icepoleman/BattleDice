@@ -20,6 +20,8 @@ public class ManaRoller : MonoBehaviour, IPointerMoveHandler, IPointerExitHandle
     manaRollerMode currentMode = manaRollerMode.Off;
     [SerializeField] Button btn_roll = null;//擲骰子按鈕
     [SerializeField] GameObject obj_vfx_roll = null;//擲骰子特效
+    [SerializeField] RollGearBtn rollGearBtn_rollDice;
+    [SerializeField] RollGearBtn rollGearBtn_endTurn;
     float rollAnimationDuration = 0.5f; // 擲骰子動畫總時長
     Button btn_turnEnd = null;//結束回合按鈕
     [Header("鎖骰數量")]
@@ -50,6 +52,8 @@ public class ManaRoller : MonoBehaviour, IPointerMoveHandler, IPointerExitHandle
     [SerializeField] TextMeshProUGUI text_recycleCount;
     [SerializeField] Button btn_recycleDiceBag;
 
+    const float rollDiceHide = -250f;
+
     void Awake()
     {
         //監聽技能選取事件
@@ -64,10 +68,14 @@ public class ManaRoller : MonoBehaviour, IPointerMoveHandler, IPointerExitHandle
         rollDiceParent = GameObject.Find("diceBox/dices").transform;
         btn_turnEnd = GameObject.Find("btn_turnEnd").GetComponent<Button>();
         rect_rollCount = img_rollCount.GetComponent<RectTransform>();
-        rect_rollCount.anchoredPosition = new Vector2(rect_rollCount.anchoredPosition.x, -200f);
+        rect_rollCount.anchoredPosition = new Vector2(rect_rollCount.anchoredPosition.x, rollDiceHide);
 
         btn_roll.onClick.AddListener(() => { RollDices(); });//擲骰子
-        btn_turnEnd.onClick.AddListener(() => { EventCenter.Dispatch(GameEvent.EVENT_CLICK_TURN_END); });//結束回合
+        btn_turnEnd.onClick.AddListener(() =>
+        {
+            AudioManager.Instance.PlaySFX("box2");
+            EventCenter.Dispatch(GameEvent.EVENT_CLICK_TURN_END);
+        });//結束回合
         btn_recycleDiceBag.onClick.AddListener(OnRecycleDiceBagClicked);
         UpdateRecycleCountUI();
         maxFreezeCount = GameDataManager.PlayerData.keepDiceCount;
@@ -119,7 +127,7 @@ public class ManaRoller : MonoBehaviour, IPointerMoveHandler, IPointerExitHandle
     }
 
     /// <summary>
-    /// 開啟擲骰次數顯示（從-200移動到0，完成後漂浮）
+    /// 開啟擲骰次數顯示（移動到rollDiceHide，並開始漂浮動畫）
     /// </summary>
     public void OpenRollCount()
     {
@@ -136,12 +144,13 @@ public class ManaRoller : MonoBehaviour, IPointerMoveHandler, IPointerExitHandle
     }
 
     /// <summary>
-    /// 關閉擲骰次數顯示（移動到-200）
+    /// 關閉擲骰次數顯示（移動到rollDiceHide）
     /// </summary>
     public void CloseRollCount()
     {
+        rollGearBtn_rollDice.SetState(GearState.Off);
         rect_rollCount.DOKill();
-        rect_rollCount.DOAnchorPosY(-200f, 0.3f)
+        rect_rollCount.DOAnchorPosY(rollDiceHide, 0.3f)
             .SetEase(Ease.InBack);
     }
 
@@ -188,10 +197,14 @@ public class ManaRoller : MonoBehaviour, IPointerMoveHandler, IPointerExitHandle
         switch (mode)
         {
             case manaRollerMode.Off:
+                rollGearBtn_rollDice.SetState(GearState.Off);
+                rollGearBtn_endTurn.SetState(GearState.Off);
                 btn_roll.interactable = false;
                 btn_turnEnd.interactable = false;
                 break;
             case manaRollerMode.Idle:
+                rollGearBtn_rollDice.SetState(GearState.Idle);
+                rollGearBtn_endTurn.SetState(GearState.Idle);
                 btn_roll.interactable = rollCount > 0 && manaDiceList.Count > 0;
                 btn_turnEnd.interactable = true;
                 break;
@@ -227,6 +240,7 @@ public class ManaRoller : MonoBehaviour, IPointerMoveHandler, IPointerExitHandle
     }
     public async void RollDices()
     {
+        rollGearBtn_rollDice.RollTrigger();
         AudioManager.Instance.PlaySFX("Sound_RollDice");
         rollCount--;
         img_rollCount.sprite = diceSprites[rollCount];

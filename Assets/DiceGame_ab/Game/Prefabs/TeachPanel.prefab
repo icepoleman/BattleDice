@@ -307,7 +307,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -678, y: 283}
-  m_SizeDelta: {x: 326, y: 346}
+  m_SizeDelta: {x: 338.78, y: 346}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2463983698332983
 CanvasRenderer:
@@ -337,7 +337,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 7141820063561813785, guid: 2ca84ffe29b1adf439813158e9a0445f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2ca84ffe29b1adf439813158e9a0445f, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -861,11 +861,17 @@ MonoBehaviour:
   pressedScaleMultiplier: 0.92
   lerpSpeed: 14
   effectEnabled: 1
+  Sound_OnMouse: 
+  Sound_Click: DAN
   bounceDuration: 0.14
   bounceOvershoot: 0.06
   floatingEnabled: 0
   floatingAmplitude: 8
   floatingSpeed: 1
+  rotationEnabled: 0
+  rotationAmplitude: 8
+  rotationSpeed: 1
+  rotationLerpSpeed: 8
 --- !u!1 &5813320009385793341
 GameObject:
   m_ObjectHideFlags: 0
@@ -932,7 +938,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -7196243307884759000, guid: 7e8476408dfb6ef4697316813f8f486b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7e8476408dfb6ef4697316813f8f486b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

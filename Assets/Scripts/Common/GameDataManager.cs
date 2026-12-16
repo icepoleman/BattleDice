@@ -51,7 +51,7 @@ public static class GameDataManager
 
     public static float MapScrollValue { get; set; } = 0f; // 地圖滾動位置
     public static String EndMap { get; set; } = "Map3-2";    // 結束地圖 完成後進入結局
-    public const int RecycleMaxCount = 10;
+    public const int RecycleMaxCount = 8;
     private static int recycleCount;
     public static int RecycleCount
     {

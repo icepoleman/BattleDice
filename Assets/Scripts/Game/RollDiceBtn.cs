@@ -8,9 +8,9 @@ public enum GearBtnState
     Off
 }
 
-public class RollDiceBtn : MonoBehaviour
+public class RollGear : MonoBehaviour
 {
-    [SerializeField] Image img_roll;
+    [SerializeField] Image img_rollDiceCount;
     [SerializeField] Button btn_roll;
     [SerializeField] RectTransform rect_roll;
     [SerializeField] RectTransform rect_light;

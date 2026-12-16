@@ -95,7 +95,7 @@ public class LockKnifeBox : MonoBehaviour
 
     void StartBobLoop(int lockCount)
     {
-        if (bobLoop != null)
+        /*if (bobLoop != null)
             bobLoop.Kill();
 
         int count = rect_lockKnifeList == null
@@ -117,7 +117,7 @@ public class LockKnifeBox : MonoBehaviour
             bobLoop.Append(TweenBob(knifeIndex, 0f).SetEase(Ease.InQuad));
         }
         bobLoop.AppendInterval(BobRoundDelay);
-        bobLoop.SetLoops(-1);
+        bobLoop.SetLoops(-1);*/
     }
 
     Tweener TweenBob(int knifeIndex, float targetOffset)
