@@ -29,7 +29,6 @@ public class TreasureBoxGame : MonoBehaviour
     [Header("Anim")]
     [SerializeField] private Animator anim_takara;
 
-    private int backupKey = 0;
     private Vector3[] levelKeyPositions = new Vector3[5]
     {
         new Vector3(-343f,240f, 0f),
@@ -107,6 +106,7 @@ public class TreasureBoxGame : MonoBehaviour
     }
     void Start()
     {
+        GameDataManager.BackUpKey = 1;
         SceneLoader.HideLoadingScreen();
         UpdateBackupKeyDisplay();
         diceSprites = AtlasLoader.Instance.GetAllDiceSprites();
@@ -325,11 +325,10 @@ public class TreasureBoxGame : MonoBehaviour
                 int randomSide = Random.Range(1, 7);
                 dices[i].sprite = diceSprites[randomSide];
             }
-        }).SetEase(Ease.OutQuad);
+        }).SetEase(Ease.Linear);
 
         ApplyRandomDiceForces();
-        yield return new WaitForSeconds(0.9f);
-        diceSpinTween.Kill(false);
+        yield return diceSpinTween.WaitForCompletion();
 
         int rollResult = 0;
         for (int i = 0; i < dices.Length; i++)
@@ -350,13 +349,12 @@ public class TreasureBoxGame : MonoBehaviour
         }
 
         int previousPoint = lastPoint;
-        lastPoint = rollResult;
-        RefreshLastPointDisplay();
-
         bool isWin = (isUp && rollResult >= previousPoint) || (!isUp && rollResult <= previousPoint);
 
         if (isWin)
         {
+            lastPoint = rollResult;
+            RefreshLastPointDisplay();
             OnWin();
         }
         else if (GameDataManager.BackUpKey > 0)

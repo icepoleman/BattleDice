@@ -809,6 +809,7 @@ public class DialogueManager : MonoBehaviour
     //spine事件回調
     void OnSpineEvent(TrackEntry trackEntry, Spine.Event e)
     {
+        EventCenter.Dispatch(AdvEvent.EVENT_SPAWN_WORD_BUBBLE);
         string eventName = e.Data.Name;
         Debug.Log("Spine事件:" + eventName);
         if (eventName.StartsWith("Sound_"))
