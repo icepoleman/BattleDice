@@ -25,7 +25,7 @@ public class BaseMouseEffect : MonoBehaviour, IPointerEnterHandler, IPointerExit
     [SerializeField] private float floatingSpeed = 1f;
 
     [Header("Rotation Settings")]
-    [SerializeField] private bool rotationEnabled;
+    public bool rotationEnabled;
     [SerializeField] private float rotationAmplitude = 8f;
     [SerializeField] private float rotationSpeed = 1f;
     [SerializeField] private float rotationLerpSpeed = 8f;

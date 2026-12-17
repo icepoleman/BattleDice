@@ -49,6 +49,14 @@ public class AffinityPanel : MonoBehaviour, IPointerMoveHandler, IPointerExitHan
         {
             OpenSpEvent();
         });
+        RoleEventData eventDataList = AffinityEventConfig.GetRoleEventData(roleStr);
+        string nextSpEvent = GetNextUnseenSpEvent(eventDataList);
+        if (string.IsNullOrEmpty(nextSpEvent))
+        {
+            btn_loveEvent.GetComponent<Image>().color = new Color(1f, 1f, 1f, 0.5f);
+            btn_loveEvent.GetComponent<BaseMouseEffect>().EffectEnabled = false;
+            btn_loveEvent.GetComponent<BaseMouseEffect>().rotationEnabled = false;
+        }
     }
 
     void OpenSpEvent()
@@ -64,8 +72,8 @@ public class AffinityPanel : MonoBehaviour, IPointerMoveHandler, IPointerExitHan
             else
             {
                 //照順序看完後隨機抽eventDataList
-                ShowSpAffinityEvent(eventDataList.allSpEventNames[Random.Range(0, eventDataList.allSpEventNames.Length)]);
-                //EventCenter.Dispatch(StateEvent.EVENT_SHOW_HINT_BUBBLE, LanguageManager.GetText("T_SpEvent_ReedALL"));
+                //ShowSpAffinityEvent(eventDataList.allSpEventNames[Random.Range(0, eventDataList.allSpEventNames.Length)]);
+                EventCenter.Dispatch(StateEvent.EVENT_SHOW_HINT_BUBBLE, LanguageManager.GetText("T_SpEvent_ReedALL"));
             }
         }
         else
@@ -187,6 +195,7 @@ public class AffinityPanel : MonoBehaviour, IPointerMoveHandler, IPointerExitHan
 
     void UpdateLoveUI(string role)
     {
+        SupData supData = SupDataSetting.Instance.GetSupDataByID(role + "_" + GameDataManager.GetRoleAffinityLevel(role));
         int roleAffinity = GameDataManager.GetRoleAffinity(role);
         int affinityLevel = GameDataManager.GetRoleAffinityLevel(role);
         bool isMaxAffinityLevel = affinityLevel >= 5;
@@ -197,7 +206,10 @@ public class AffinityPanel : MonoBehaviour, IPointerMoveHandler, IPointerExitHan
         img_loveFill.DOFillAmount(targetFill, 0.6f).SetEase(Ease.OutCubic);
         txt_roleName.text = LanguageManager.GetText("T_" + role);
         txt_loveLevel.text = affinityLevel >= 5 ? "Lv.Max" : "Lv." + affinityLevel;
-        txt_supPowerUp.text = LanguageManager.GetText("T_SupPowerUp_" + role + "_" + affinityLevel);
+        if (supData.skillPoint > 0)
+            txt_supPowerUp.text = LanguageManager.GetFormat("T_SupPowerPoint", supData.skillPoint) + LanguageManager.GetText("T_SupPowerUp_" + role + "_" + affinityLevel);
+        else
+            txt_supPowerUp.text = LanguageManager.GetText("T_SupPowerUp_" + role + "_" + affinityLevel);
     }
     /// <summary>
     /// 逐字顯示範例文字

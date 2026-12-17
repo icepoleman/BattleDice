@@ -313,7 +313,7 @@ public class TreasureBoxGame : MonoBehaviour
         int switchCount = 14;
         int currentSwitch = 0;
 
-        DOVirtual.Float(0f, 1f, 0.9f, progress =>
+        Tween diceSpinTween = DOVirtual.Float(0f, 1f, 0.9f, progress =>
         {
             int targetSwitch = Mathf.FloorToInt(progress * switchCount);
             if (targetSwitch <= currentSwitch)
@@ -329,6 +329,7 @@ public class TreasureBoxGame : MonoBehaviour
 
         ApplyRandomDiceForces();
         yield return new WaitForSeconds(0.9f);
+        diceSpinTween.Kill(false);
 
         int rollResult = 0;
         for (int i = 0; i < dices.Length; i++)
