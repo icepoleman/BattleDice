@@ -47,6 +47,8 @@ public class DiceGame : MonoBehaviour
 
     [Header("支援者按鈕")]
     [SerializeField] SupBtn[] supBtnList;
+    [Header("震動")]
+    [SerializeField] CameraShakeEffect cameraShakeEffect;
     void Awake()
     {
         AddEvent();
@@ -788,6 +790,8 @@ public class DiceGame : MonoBehaviour
                 damage = 0;
             gameUiView.CreateFlyBloodText((int)damage, false, true);
         }
+        if (damage > 0)
+            cameraShakeEffect.Play();
         await Task.Yield(); // 確保傷害計算先執行
         UpdateBuffUIEvent(null);
         UpdateBloodUI(null);

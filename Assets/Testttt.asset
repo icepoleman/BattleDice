@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbe33bcdf66c36f4fbc438851348d500, type: 3}
+  m_Name: Testttt
+  m_EditorClassIdentifier: Assembly-CSharp::PacMaze.GridMapData
+  width: 21
+  height: 21
+  walls: 
+  playerSpawn: {x: 1, y: 1}
+  ghostSpawns:
+  - {x: 9, y: 10}
+  - {x: 10, y: 10}
+  - {x: 11, y: 10}
+  - {x: 17, y: 18}
+  scatterTargets:
+  - {x: 19, y: 19}
+  - {x: 1, y: 19}
+  - {x: 19, y: 1}
+  - {x: 1, y: 1}
