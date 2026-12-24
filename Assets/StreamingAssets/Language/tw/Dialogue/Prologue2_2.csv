@@ -1,5 +1,5 @@
 ﻿Chapter,Character,Dialogue,Portrait,Pos,ChoiceText,JumpTo,Camera,Anim,Flag,Background,Tag,Sound
-Prologue2_2,,<東側監獄>,,,,,,,,bg_jail,,
+Prologue2_2,,<東側監獄>,,,,,,,,bg_jail,,Bgm_Story1
 ,,比起其他地方，這邊更加安靜整潔。,,,,,,,,,,
 ,,彷彿外面的騷亂跟這邊沒有關係。,,,,,,,,,,
 ,Hero,應該就是這裡了。,,,,,,,,,,
@@ -9,7 +9,7 @@ Prologue2_2,,<東側監獄>,,,,,,,,bg_jail,,
 ,,不知道門後有什麼，有點小緊張呢。,,,,,,,,,,
 ,,隨著推開木門一旁鈴鐺聲傳了出來。,,,,,,,,,,
 ,,叮鈴~叮鈴~,,,,,,,,,,
-,Witch,啊啦~歡迎光臨。,normal,Center,,,,,,,,
+,Witch,啊啦~歡迎光臨。,normal,Center,,,,,,,,Bgm_Witch
 ,,眼前是略顯豐滿的女性，磁性的嗓音令人酥麻。,,,,,,,,,,
 ,,臉上有個眼罩，讓人不知道是不是瞎了。,,,,,,,,,,
 ,Hero,請問這邊是賣魔法的店嗎?,,,,,,,,,,
@@ -55,7 +55,7 @@ Prologue2_2,,<東側監獄>,,,,,,,,bg_jail,,
 ,JailerGirl,我...我能保證這東西是真的。,normal,,,,,,,,,
 ,Witch,如果是真的那確實蠻有趣的。,happy,,,,,,,,,
 ,Witch,但假如發現你們在騙我...,angry,,,,,,,,,
-,Witch,我會很生氣喔~,angry,,,,,,,,,
+,Witch,我會很生氣喔~,angry,,,,,,,,,Bgm_Stop
 ,,話語裡有一股不容質疑的感覺。,,,,,,,,,,
 ,JailerGirl,咦...,scare,,,,,,,,,
 ,Hero,(咕嚕)不...不會的。,,,,,,,,,,

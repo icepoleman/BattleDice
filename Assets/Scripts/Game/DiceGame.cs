@@ -664,7 +664,7 @@ public class DiceGame : MonoBehaviour
 
             // 處理特殊技能效果 
             if (skillOrder.skillType == SkillType.SpSkill)
-                SpSkillEffect(ref skillOrder);
+                await SpSkillEffect(skillOrder);
 
             //角色喊技能
             //gameUiView.CreateFlyText(skillOrder.skillName);//之後分類
@@ -700,12 +700,19 @@ public class DiceGame : MonoBehaviour
         isProcessingSkill = false;
     }
     //處理特殊技能效果的函式，根據技能ID或其他條件來決定要執行什麼額外效果
-    private void SpSkillEffect(ref SkillOrderData _skillOrder)
+    private async Task SpSkillEffect(SkillOrderData _skillOrder)
     {
         BaseCharacterData attacker = _skillOrder.isPlayerUse ? playerData : enemyData;
         BaseCharacterData defender = _skillOrder.isPlayerUse ? enemyData : playerData;
         switch (_skillOrder.skillID)
         {
+            case 4: // 魔力混亂
+                AudioManager.Instance.PlaySFX("Sound_RollDice");
+                List<int> enemyDiceResult = enemyData.RollDice();
+                await gameUiView.ShowDice(enemyDiceResult, false);
+                gameUiView.UpdateEnemySkillCards(
+                enemyData.GetUsableSkills(enemyDiceResult).ConvertAll(skillInfo => skillInfo.skill));
+                break;
             case 30: // 刺槍術：隨機給予敵方一個 Buff
                 gameUiView.PlayFightAnim(_skillOrder.isPlayerUse);
                 int[] enemyBuffPool = { 1, 2, 4, 5, 6, 7, 8, 10, 14, 15, 16 };
@@ -926,13 +933,5 @@ public class DiceGame : MonoBehaviour
         GameDataManager.PlayerData.RemoveAllBuff();
         GameDataManager.CurrentStage = GameDataManager.PreparationRoomStage;//傳回整備室
         EventCenter.Dispatch(StateEvent.EVENT_ENTER_PREPARATION_ROOM);
-    }
-
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            enemyData.RollDice();
-        }
     }
 }

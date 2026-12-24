@@ -106,6 +106,7 @@ public class TreasureBoxGame : MonoBehaviour
     }
     void Start()
     {
+        AudioManager.Instance.PlayBGM("Bgm_CgRoom");
         GameDataManager.BackUpKey = 1;
         SceneLoader.HideLoadingScreen();
         UpdateBackupKeyDisplay();

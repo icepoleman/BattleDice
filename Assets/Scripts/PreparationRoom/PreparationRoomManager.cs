@@ -16,8 +16,6 @@ public class PreparationRoomManager : MonoBehaviour
     [SerializeField] List<Button> btn_girls; // 角色模型列表，根據角色顯示對應模型
     [Header("社交點數顯示")]
     [SerializeField] TextMeshProUGUI txt_socialPoint;
-    [SerializeField] Transform lovePointRoot;
-    [SerializeField] GameObject lovePointPrefab;
 
     [Header("出口鐵門")]
     [SerializeField] Transform img_doorIron; // 鐵門的Transform，用於控制鐵門的動畫或位置
@@ -56,7 +54,7 @@ public class PreparationRoomManager : MonoBehaviour
         AudioManager.Instance.PlayBGM("Bgm_CgRoom", true, 1.0f);
         GameDataManager.CommitSavePointStageRecords();
         MapInfoData nowMapInfo = GameDataManager.GetNowMapInfo();
-        if(!GameDataManager.inPreparationRoom)
+        if (!GameDataManager.inPreparationRoom)
         {
             GameDataManager.inPreparationRoom = true;
             GameDataManager.SocialPoint = nowMapInfo.addSocialPoint;
@@ -107,15 +105,7 @@ public class PreparationRoomManager : MonoBehaviour
 
     void UpdateSocialPointText(int socialPoint)
     {
-        foreach (Transform child in lovePointRoot)
-        {
-            Destroy(child.gameObject);
-        }
-        for (int i = 0; i < socialPoint; i++)
-        {
-            GameObject lovePoint = Instantiate(lovePointPrefab, lovePointRoot);
-            lovePoint.SetActive(true);
-        }
+
         txt_socialPoint.text = LanguageManager.GetFormat("T_SocialPoint", socialPoint);
     }
 
@@ -303,7 +293,7 @@ public class PreparationRoomManager : MonoBehaviour
     public void OnLeaveCheckConfirm()
     {
         HideLeaveCheck();
-        // OnOpenFire(null);
+        AudioManager.Instance.PlaySFX("Sound_Chain");
         isDoorOpenedLocked = true;
         obj_clickBlocker.SetActive(true);
         ChangeDoorState(DoorState.Opened);
@@ -311,7 +301,6 @@ public class PreparationRoomManager : MonoBehaviour
     public void OnLeaveCheckCancel()
     {
         HideLeaveCheck();
-        // OnOpenFire(null);
     }
 
     void ShowLeaveCheck()

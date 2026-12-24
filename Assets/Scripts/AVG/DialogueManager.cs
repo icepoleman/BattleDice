@@ -44,7 +44,6 @@ public class DialogueManager : MonoBehaviour
     [SerializeField] Transform trans_chooseBoxParent;
 
     private List<string> jumpTo = new List<string>();
-    private string pendingJumpTag = null; // 等待跳轉的標籤（選項文字顯示後跳轉）
     private string pendingBackgroundAfterSpine = null; // 等 Spine 黑幕展開後再換背景
 
     public PortraitStageManager stageManager;
@@ -163,14 +162,11 @@ public class DialogueManager : MonoBehaviour
     }
     void OnClickChoice(object[] args)
     {
-        if (args.Length >= 2 && args[0] is string targetTag && args[1] is string choiceText)
+        if (args.Length >= 1 && args[0] is string targetTag)
         {
-            // 先顯示選項文字
-            CurrentChatWindow.ShowDialogue(GetPlayerName(), choiceText);
-            // 記錄待跳轉標籤，等下一次點擊時跳轉
-            pendingJumpTag = targetTag;
             jumpTo.Clear();
             onChoose = false;
+            JumpToTag(targetTag);
         }
         else
         {
@@ -196,21 +192,6 @@ public class DialogueManager : MonoBehaviour
     public async void OnNextClick()
     {
         if (isOver || isWaitingAfterShootEnd) return;
-
-        // 處理選項文字顯示後的跳轉
-        if (pendingJumpTag != null)
-        {
-            ChatWindow activeChatWindow = CurrentChatWindow;
-            if (activeChatWindow.isTyping)
-            {
-                activeChatWindow.CompleteDialogue();
-                return;
-            }
-            string tag = pendingJumpTag;
-            pendingJumpTag = null;
-            JumpToTag(tag);
-            return;
-        }
 
         switch (nowChapter)
         {
@@ -385,7 +366,10 @@ public class DialogueManager : MonoBehaviour
             }
             if (_sound.StartsWith("Bgm_"))
             {
-                AudioManager.Instance.PlayBGM(_sound);
+                if (_sound == "Bgm_Stop")
+                    AudioManager.Instance.StopBGM();
+                else
+                    AudioManager.Instance.PlayBGM(_sound);
                 Debug.Log("播放音樂:" + _sound);
             }
             Debug.Log("播放音效:" + dialogueDatas[_page].Sound);

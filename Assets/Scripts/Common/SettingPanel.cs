@@ -79,8 +79,14 @@ public class SettingPanel : MonoBehaviour
         btn_backToMenu.onClick.AddListener(() =>
         {
             AudioManager.Instance.PlaySFX("Sound_Click_base");
-            Destroy(gameObject);
-            EventCenter.Dispatch(StateEvent.EVENT_ENTER_MENU);
+            UIManager.ShowConfirmPanel(
+                LanguageManager.GetText("T_GoMenuCheck"),
+                () =>
+                {
+                    Destroy(gameObject);
+                    EventCenter.Dispatch(StateEvent.EVENT_ENTER_MENU);
+                }
+            );
         });
         btn_exit.onClick.AddListener(() =>
         {

@@ -117,6 +117,12 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+    public void StopBGM()
+    {
+        if (_bgmSource != null)
+            _bgmSource.Stop();
+    }
+
     public void PlaySFX(string clipName, float volumeScale = 1f)
     {
         if (string.IsNullOrEmpty(clipName))

@@ -67,6 +67,7 @@ public class ChangeSkillView : MonoBehaviour
     {
         penShake.AnimationState.SetAnimation(0, "pen", false);
         chosenSkillsID.RemoveAll(id => id == skillID);
+        AudioManager.Instance.PlaySFX("changeSkill");
 
         foreach (var chosenCard in chosenSkillCards)
         {
@@ -112,7 +113,7 @@ public class ChangeSkillView : MonoBehaviour
                 EventCenter.Dispatch(StateEvent.EVENT_SHOW_HINT_BUBBLE, LanguageManager.GetFormat("T_ChangeSkill_SkillMax", MAX_CHOSEN_SKILLS));
                 return;
             }
-
+            AudioManager.Instance.PlaySFX("changeSkill");
             card.isChosen = true;
             chosenSkillsID.Add(skillID);
             CreateChosenSkillCard(SkillDatabase.GetSkillConfig(skillID));

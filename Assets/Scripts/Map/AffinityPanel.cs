@@ -34,6 +34,10 @@ public class AffinityPanel : MonoBehaviour, IPointerMoveHandler, IPointerExitHan
     [SerializeField] private GameObject hEventRoot;
     [SerializeField] private GameObject sexEventItemPrefab;
 
+    [Header("社交點數顯示")]
+    [SerializeField] Transform lovePointRoot;
+    [SerializeField] GameObject lovePointPrefab;
+
 
     string roleStr;
     int lastChatIndex = -1;
@@ -55,7 +59,15 @@ public class AffinityPanel : MonoBehaviour, IPointerMoveHandler, IPointerExitHan
         {
             btn_loveEvent.GetComponent<Image>().color = new Color(1f, 1f, 1f, 0.5f);
             btn_loveEvent.GetComponent<BaseMouseEffect>().EffectEnabled = false;
-            btn_loveEvent.GetComponent<BaseMouseEffect>().rotationEnabled = false;
+            //btn_loveEvent.GetComponent<BaseMouseEffect>().rotationEnabled = false;
+        }
+        btn_loveEvent.interactable = GameDataManager.SocialPoint > 0;
+        btn_loveEvent.GetComponent<BaseMouseEffect>().EffectEnabled = GameDataManager.SocialPoint > 0;
+
+        for (int i = 0; i < GameDataManager.SocialPoint; i++)
+        {
+            GameObject lovePoint = Instantiate(lovePointPrefab, lovePointRoot);
+            lovePoint.SetActive(true);
         }
     }
 

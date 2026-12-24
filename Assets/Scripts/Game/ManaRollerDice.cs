@@ -10,6 +10,7 @@ public class ManaRollerDice : MonoBehaviour, IPointerClickHandler, IPointerEnter
     [SerializeField] Image diceImage;
     [SerializeField] Button diceButton;
     [SerializeField] GameObject obj_lock;
+    [SerializeField] GameObject obj_lockEffect;
     [SerializeField] GameObject obj_diceDestroyEffect;
     Action<ManaRollerDice> clickCallback;  // 改為傳遞自己
     Action<ManaRollerDice> rightClickCallback;
@@ -180,7 +181,7 @@ public class ManaRollerDice : MonoBehaviour, IPointerClickHandler, IPointerEnter
         if (frozen)
         {
             AudioManager.Instance.PlaySFX("Sound_KnifeLock");
-            GameObject effect = Instantiate(obj_diceDestroyEffect);
+            GameObject effect = Instantiate(obj_lockEffect);
             effect.transform.position = transform.position;
             effect.transform.localScale = new Vector3(1f, 1f, 1f);
         }

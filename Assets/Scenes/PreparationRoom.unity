@@ -182,6 +182,10 @@ MonoBehaviour:
   floatingEnabled: 0
   floatingAmplitude: 8
   floatingSpeed: 1
+  rotationEnabled: 0
+  rotationAmplitude: 8
+  rotationSpeed: 1
+  rotationLerpSpeed: 8
 --- !u!114 &171676807
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1230,6 +1234,10 @@ MonoBehaviour:
   floatingEnabled: 0
   floatingAmplitude: 8
   floatingSpeed: 1
+  rotationEnabled: 0
+  rotationAmplitude: 8
+  rotationSpeed: 1
+  rotationLerpSpeed: 8
 --- !u!114 &1836576810
 MonoBehaviour:
   m_ObjectHideFlags: 0

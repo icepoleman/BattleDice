@@ -74,7 +74,6 @@ public enum SkillType
     Heal,
     Buff,
     SpSkill,
-    EnemyRollDice,
     BurnDice,
     DeBuff
 }

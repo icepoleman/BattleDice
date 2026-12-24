@@ -673,11 +673,17 @@ MonoBehaviour:
   pressedScaleMultiplier: 0.92
   lerpSpeed: 14
   effectEnabled: 1
+  Sound_OnMouse: 
+  Sound_Click: DAN
   bounceDuration: 0.14
   bounceOvershoot: 0.06
   floatingEnabled: 0
   floatingAmplitude: 8
   floatingSpeed: 1
+  rotationEnabled: 0
+  rotationAmplitude: 8
+  rotationSpeed: 1
+  rotationLerpSpeed: 8
 --- !u!95 &1347321870731991551
 Animator:
   serializedVersion: 7
@@ -1111,11 +1117,17 @@ MonoBehaviour:
   pressedScaleMultiplier: 0.92
   lerpSpeed: 14
   effectEnabled: 1
+  Sound_OnMouse: 
+  Sound_Click: Sound_Click_base
   bounceDuration: 0.14
   bounceOvershoot: 0.06
   floatingEnabled: 0
   floatingAmplitude: 8
   floatingSpeed: 1
+  rotationEnabled: 0
+  rotationAmplitude: 8
+  rotationSpeed: 1
+  rotationLerpSpeed: 8
 --- !u!1 &2702387342675880928
 GameObject:
   m_ObjectHideFlags: 0
@@ -1253,11 +1265,17 @@ MonoBehaviour:
   pressedScaleMultiplier: 0.92
   lerpSpeed: 14
   effectEnabled: 1
+  Sound_OnMouse: 
+  Sound_Click: Sound_Click_base
   bounceDuration: 0.14
   bounceOvershoot: 0.06
   floatingEnabled: 0
   floatingAmplitude: 8
   floatingSpeed: 1
+  rotationEnabled: 0
+  rotationAmplitude: 8
+  rotationSpeed: 1
+  rotationLerpSpeed: 8
 --- !u!1 &2991607334860881966
 GameObject:
   m_ObjectHideFlags: 0

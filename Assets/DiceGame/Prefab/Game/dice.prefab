@@ -367,7 +367,8 @@ MonoBehaviour:
   diceImage: {fileID: 2438794493528653480}
   diceButton: {fileID: -6422941426565087033}
   obj_lock: {fileID: 1707575067267677155}
-  obj_diceDestroyEffect: {fileID: 1429954232896169633, guid: 83036083a4ebcd34f98131bd3cf6f4d2, type: 3}
+  obj_lockEffect: {fileID: 1429954232896169633, guid: cdaa61178094404468846cd5eb07887b, type: 3}
+  obj_diceDestroyEffect: {fileID: 1429954232896169633, guid: d80d065e12716564f8e959b162150d9a, type: 3}
   sideNum: 0
   isSelected: 0
   diceSprites:

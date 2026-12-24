@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 1142101846595681496}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.91112, y: -14.48125, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.464645, y: 0.464645, z: 0.464645}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -59,29 +59,27 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9277b1cdb8a07a9489a82ac699263b10, type: 2}
-  - {fileID: 2100000, guid: cf970e22e8191d6469668f1acf51dc8a, type: 2}
-  - {fileID: 2100000, guid: 9277b1cdb8a07a9489a82ac699263b10, type: 2}
-  - {fileID: 2100000, guid: 3e74dd2a2e092404783b2475412eb744, type: 2}
-  - {fileID: 2100000, guid: 9277b1cdb8a07a9489a82ac699263b10, type: 2}
-  - {fileID: 2100000, guid: cf970e22e8191d6469668f1acf51dc8a, type: 2}
-  - {fileID: 2100000, guid: 9277b1cdb8a07a9489a82ac699263b10, type: 2}
-  - {fileID: 2100000, guid: cf970e22e8191d6469668f1acf51dc8a, type: 2}
-  - {fileID: 2100000, guid: 9277b1cdb8a07a9489a82ac699263b10, type: 2}
-  - {fileID: 2100000, guid: cf970e22e8191d6469668f1acf51dc8a, type: 2}
-  - {fileID: 2100000, guid: 9277b1cdb8a07a9489a82ac699263b10, type: 2}
-  - {fileID: 2100000, guid: cf970e22e8191d6469668f1acf51dc8a, type: 2}
-  - {fileID: 2100000, guid: 9277b1cdb8a07a9489a82ac699263b10, type: 2}
-  - {fileID: 2100000, guid: cf970e22e8191d6469668f1acf51dc8a, type: 2}
-  - {fileID: 2100000, guid: 9277b1cdb8a07a9489a82ac699263b10, type: 2}
-  - {fileID: 2100000, guid: cf970e22e8191d6469668f1acf51dc8a, type: 2}
-  - {fileID: 2100000, guid: 9277b1cdb8a07a9489a82ac699263b10, type: 2}
-  - {fileID: 2100000, guid: cf970e22e8191d6469668f1acf51dc8a, type: 2}
-  - {fileID: 2100000, guid: 9277b1cdb8a07a9489a82ac699263b10, type: 2}
-  - {fileID: 2100000, guid: cf970e22e8191d6469668f1acf51dc8a, type: 2}
-  - {fileID: 2100000, guid: 9277b1cdb8a07a9489a82ac699263b10, type: 2}
-  - {fileID: 2100000, guid: cf970e22e8191d6469668f1acf51dc8a, type: 2}
-  - {fileID: 2100000, guid: 9277b1cdb8a07a9489a82ac699263b10, type: 2}
+  - {fileID: 2100000, guid: 81d8d88fe8ecc4a45b964db8240ccbda, type: 2}
+  - {fileID: 2100000, guid: 67b8ce21b54dcb442b7476d341264e82, type: 2}
+  - {fileID: 2100000, guid: 81d8d88fe8ecc4a45b964db8240ccbda, type: 2}
+  - {fileID: 2100000, guid: 67b8ce21b54dcb442b7476d341264e82, type: 2}
+  - {fileID: 2100000, guid: 81d8d88fe8ecc4a45b964db8240ccbda, type: 2}
+  - {fileID: 2100000, guid: 67b8ce21b54dcb442b7476d341264e82, type: 2}
+  - {fileID: 2100000, guid: 81d8d88fe8ecc4a45b964db8240ccbda, type: 2}
+  - {fileID: 2100000, guid: 67b8ce21b54dcb442b7476d341264e82, type: 2}
+  - {fileID: 2100000, guid: 81d8d88fe8ecc4a45b964db8240ccbda, type: 2}
+  - {fileID: 2100000, guid: 67b8ce21b54dcb442b7476d341264e82, type: 2}
+  - {fileID: 2100000, guid: 81d8d88fe8ecc4a45b964db8240ccbda, type: 2}
+  - {fileID: 2100000, guid: 67b8ce21b54dcb442b7476d341264e82, type: 2}
+  - {fileID: 2100000, guid: 81d8d88fe8ecc4a45b964db8240ccbda, type: 2}
+  - {fileID: 2100000, guid: 67b8ce21b54dcb442b7476d341264e82, type: 2}
+  - {fileID: 2100000, guid: 81d8d88fe8ecc4a45b964db8240ccbda, type: 2}
+  - {fileID: 2100000, guid: 67b8ce21b54dcb442b7476d341264e82, type: 2}
+  - {fileID: 2100000, guid: 81d8d88fe8ecc4a45b964db8240ccbda, type: 2}
+  - {fileID: 2100000, guid: 87cfe321a208ed24daebaed84f3c6080, type: 2}
+  - {fileID: 2100000, guid: 67b8ce21b54dcb442b7476d341264e82, type: 2}
+  - {fileID: 2100000, guid: 81d8d88fe8ecc4a45b964db8240ccbda, type: 2}
+  - {fileID: 2100000, guid: 67b8ce21b54dcb442b7476d341264e82, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
