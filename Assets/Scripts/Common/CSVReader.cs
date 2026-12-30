@@ -518,6 +518,40 @@ public class CSVReader
         return shortDataList;
     }
 
+    // 載入吃豆人地圖（第一行也是地圖資料，沒有表頭）
+    public List<string[]> LoadPacManMapCSV(string fileName)
+    {
+        if (string.IsNullOrWhiteSpace(fileName))
+        {
+            Debug.LogError("❌ 吃豆人地圖檔名不能為空");
+            return null;
+        }
+
+        string cleanFileName = fileName.EndsWith(".csv", System.StringComparison.OrdinalIgnoreCase)
+            ? fileName
+            : fileName + ".csv";
+        string csvPath = Path.Combine(Application.streamingAssetsPath, "Game", "PacManMap", cleanFileName);
+
+        if (!File.Exists(csvPath))
+        {
+            Debug.LogError($"❌ 找不到吃豆人地圖 CSV 檔案: {csvPath}");
+            return null;
+        }
+
+        string csvText = File.ReadAllText(csvPath);
+        string[] allLines = csvText.Replace("\r\n", "\n").Replace("\r", "\n").Split('\n');
+        List<string[]> rows = new List<string[]>();
+
+        foreach (string line in allLines)
+        {
+            if (string.IsNullOrWhiteSpace(line)) continue;
+            rows.Add(line.Split(','));
+        }
+
+        Debug.Log($"✅ 從 StreamingAssets/Game/PacManMap 載入吃豆人地圖完成，共 {rows.Count} 行: {csvPath}");
+        return rows;
+    }
+
     // 通用 CSV 載入方法（可指定子資料夾）
     public List<T> LoadGenericCSV<T>(string fileName, string subFolder, System.Func<string[], T> parseFunction) where T : class
     {
