@@ -79,6 +79,7 @@ public static class GameDataManager
     public static string TmpCompletedStory { get; set; } = "";//打贏劇情(用於打完怪物後) 使用後清空
     //遊戲進度
     public static HashSet<string> unlocked_H_Stages { get; set; } = new HashSet<string>();//已解鎖 H 關卡ID
+    public static HashSet<string> viewed_H_Stories { get; set; } = new HashSet<string>();//每個存檔看過的 H 劇情ID
     public static Dictionary<string, string[]> H_Stages_Affinity { get; set; } = new Dictionary<string, string[]>
     {
         { "JailerGirl", new string[] { "H_JailerGirl_0","H_JailerGirl_1" } },
@@ -187,6 +188,15 @@ public static class GameDataManager
                 Console.WriteLine($"解鎖 H 關卡: {stageId}");
                 SaveManager.SaveGlobalUnlock(); // 自動儲存全域解鎖資料
             }
+        }
+
+    }
+
+    public static void RecordViewedHStory(string storyId)
+    {
+        if (!string.IsNullOrEmpty(storyId) && storyId.StartsWith("H_"))
+        {
+            viewed_H_Stories.Add(storyId);
         }
     }
 

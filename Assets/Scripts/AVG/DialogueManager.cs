@@ -185,6 +185,7 @@ public class DialogueManager : MonoBehaviour
             Debug.LogError("❌ Chapter 欄位不可為空，請檢查 CSV 檔案");
             return;
         }
+        GameDataManager.RecordViewedHStory(_chapter_csv);
         CheckDialogueCmd(pageIndex);
     }
     bool onChoose;

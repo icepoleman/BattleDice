@@ -266,6 +266,7 @@ public static class SaveManager
         currentSave.powerUpLevel_KeepDiceCount = GameDataManager.GetPowerUpLevel(PowerUpType.KeepDiceCount);
         currentSave.powerUpLevel_MaxRollCount = GameDataManager.GetPowerUpLevel(PowerUpType.MaxRollCount);
         currentSave.unlockedAffinityStages = GameDataManager.unlockedAffinityStages.ToList();
+        currentSave.viewed_H_Stories = GameDataManager.viewed_H_Stories.ToList();
         currentSave.charactersAffinity = GetSafeAffinityArray(GameDataManager.charactersAffinity);
         currentSave.safeRoomLevel = GameDataManager.SafeRoomLevel;
         currentSave.supChargeList = GameDataManager.supChargeList
@@ -322,6 +323,7 @@ public static class SaveManager
                 GameDataManager.SetPowerUpLevel(PowerUpType.KeepDiceCount, currentSave.powerUpLevel_KeepDiceCount);
                 GameDataManager.SetPowerUpLevel(PowerUpType.MaxRollCount, currentSave.powerUpLevel_MaxRollCount);
                 GameDataManager.unlockedAffinityStages = new HashSet<string>(currentSave.unlockedAffinityStages ?? new List<string>());
+                GameDataManager.viewed_H_Stories = new HashSet<string>(currentSave.viewed_H_Stories ?? new List<string>());
                 GameDataManager.charactersAffinity = GetSafeAffinityArray(currentSave.charactersAffinity);
                 GameDataManager.SafeRoomLevel = currentSave.safeRoomLevel; 
                 GameDataManager.supChargeList = new Dictionary<string, int>();

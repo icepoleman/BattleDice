@@ -37,6 +37,7 @@ public class GameSaveData
     public int powerUpLevel_MaxRollCount;
 
     public List<string> unlockedAffinityStages; // 已解鎖親密度關卡ID列表
+    public List<string> viewed_H_Stories = new List<string>(); // 每個存檔看過的 H 劇情ID列表
     public int[] charactersAffinity; // 角色親密度數值陣列 
     public int safeRoomLevel; // 整備室等級
     public List<SupporterChargeSaveData> supChargeList = new List<SupporterChargeSaveData>(); // 支援者充能紀錄

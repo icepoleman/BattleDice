@@ -25,6 +25,7 @@ public class AffinityPanel : MonoBehaviour, IPointerMoveHandler, IPointerExitHan
 
     [SerializeField] private Button btn_back;
     [SerializeField] private Button btn_loveEvent;
+    [SerializeField] private GameObject obj_block;
 
     [Header("buff提示")]
     [SerializeField] GameObject obj_buffTip;
@@ -33,6 +34,9 @@ public class AffinityPanel : MonoBehaviour, IPointerMoveHandler, IPointerExitHan
     [Header("H回想")]
     [SerializeField] private GameObject hEventRoot;
     [SerializeField] private GameObject sexEventItemPrefab;
+
+    [Header("H觸發")]
+    [SerializeField] private Button btn_hEvent;
 
     [Header("社交點數顯示")]
     [SerializeField] Transform lovePointRoot;
@@ -57,12 +61,13 @@ public class AffinityPanel : MonoBehaviour, IPointerMoveHandler, IPointerExitHan
         string nextSpEvent = GetNextUnseenSpEvent(eventDataList);
         if (string.IsNullOrEmpty(nextSpEvent))
         {
-            btn_loveEvent.GetComponent<Image>().color = new Color(1f, 1f, 1f, 0.5f);
+            obj_block.SetActive(true);
             btn_loveEvent.GetComponent<BaseMouseEffect>().EffectEnabled = false;
             //btn_loveEvent.GetComponent<BaseMouseEffect>().rotationEnabled = false;
         }
         btn_loveEvent.interactable = GameDataManager.SocialPoint > 0;
         btn_loveEvent.GetComponent<BaseMouseEffect>().EffectEnabled = GameDataManager.SocialPoint > 0;
+        obj_block.SetActive(GameDataManager.SocialPoint <= 0);
 
         for (int i = 0; i < GameDataManager.SocialPoint; i++)
         {
@@ -134,6 +139,10 @@ public class AffinityPanel : MonoBehaviour, IPointerMoveHandler, IPointerExitHan
         await PortraitManager.LoadRoleIfNeeded(role);
         UpdateLoveUI(role);
         GenerateSexEventItems(role);
+        btn_hEvent.onClick.AddListener(() =>
+        {
+            EventCenter.Dispatch(StateEvent.EVENT_ENTER_AVG, "H_" + role + "_2");
+        });
         /*List<AffinityStoryData> storyDataList = CSVReader.Instance.LoadAffinityStoryCSV(role);
         for (int i = 0; i < storyDataList.Count; i++)
         {
@@ -210,6 +219,13 @@ public class AffinityPanel : MonoBehaviour, IPointerMoveHandler, IPointerExitHan
         SupData supData = SupDataSetting.Instance.GetSupDataByID(role + "_" + GameDataManager.GetRoleAffinityLevel(role));
         int roleAffinity = GameDataManager.GetRoleAffinity(role);
         int affinityLevel = GameDataManager.GetRoleAffinityLevel(role);
+        string hStoryId = "H_" + role + "_2";
+        if (btn_hEvent != null)
+        {
+            btn_hEvent.gameObject.SetActive(
+                roleAffinity > 500 &&
+                !GameDataManager.viewed_H_Stories.Contains(hStoryId));
+        }
         bool isMaxAffinityLevel = affinityLevel >= 5;
         int affinityProgress = roleAffinity % 100;
         float targetFill = isMaxAffinityLevel ? 1f : Mathf.Clamp01(affinityProgress / 100f);
